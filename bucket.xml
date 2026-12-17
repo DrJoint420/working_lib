@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<vehicle type="shovelLeveler" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/vehicle.xsd">
+    <annotation>Copyright (C) GIANTS Software GmbH, All Rights Reserved.</annotation>
+    <storeData>
+        <name>$l10n_shopItem_frontloaderShovel</name>
+        <specs>
+			<combination xmlFilename="liebherrLH110.xml"/>
+            <combination filterCategory="forestryExcavators"/>
+        </specs>
+        <functions>
+            <function>$l10n_function_frontloaderShovel</function>
+        </functions>
+        <image>store_bucket.png</image>
+        <price>14000</price>
+        <lifetime>600</lifetime>
+        <rotation>0</rotation>
+        <brand>LIEBHERR</brand>
+        <category>forestryExcavatorTools</category>	
+		<shopHeight>3</shopHeight>
+        <shopTranslationOffset>0 0 0</shopTranslationOffset>
+        <shopRotationOffset>0 0 0</shopRotationOffset>
+        <vertexBufferMemoryUsage>174592</vertexBufferMemoryUsage>
+        <indexBufferMemoryUsage>49152</indexBufferMemoryUsage>
+        <textureMemoryUsage>983040</textureMemoryUsage>
+        <audioMemoryUsage>0</audioMemoryUsage>
+        <instanceVertexBufferMemoryUsage>0</instanceVertexBufferMemoryUsage>
+        <instanceIndexBufferMemoryUsage>0</instanceIndexBufferMemoryUsage>
+    </storeData>
+    <base>
+        <typeDesc>$l10n_typeDesc_wheelLoaderTool</typeDesc>
+        <filename>bucket.i3d</filename>
+        <size width="2.4" length="2.9" lengthOffset="-0.05" height="2.3"/>
+        <components>
+            <component centerOfMass="0 1.2 0" solverIterationCount="40" mass="4000" />
+        </components>
+        <schemaOverlay attacherJointPosition="0 0" name="IMPLEMENT" />
+        <mapHotspot type="TOOL" />
+    </base>
+	<designConfigurations title="$l10n_configuration_materialCollison" isYesNoOption="true">
+		<designConfiguration name="$l10n_configuration_valueYes" price="0">
+            <objectChange node="0>1|0|0" 		compoundChildInactive="false"/>
+            <objectChange node="0>1|0|1" 		compoundChildInactive="false"/>
+            <objectChange node="0>1|0|2" 		compoundChildInactive="false"/>
+            <objectChange node="0>1|0|3" 		compoundChildInactive="false"/>
+            <objectChange node="0>1|0|4" 		compoundChildInactive="false"/>
+            <objectChange node="0>1|0|5" 		compoundChildInactive="false"/>
+            <objectChange node="0>1|0|6" 		compoundChildInactive="false"/>
+            <objectChange node="0>1|0|7" 		compoundChildInactive="false"/>
+            <objectChange node="0>1|0|8" 		compoundChildInactive="false"/>
+            <objectChange node="0>1|0|9" 		compoundChildInactive="false"/>
+        </designConfiguration>
+        <designConfiguration name="$l10n_configuration_valueNo" price="0" isDefault="true">
+			<objectChange node="0>1|1|0" 		compoundChildInactive="false"/>
+			<objectChange node="0>1|1|1" 		compoundChildInactive="false"/>
+			<objectChange node="0>1|1|2" 		compoundChildInactive="false"/>
+			<objectChange node="0>1|1|3" 		compoundChildInactive="false"/>
+			<objectChange node="0>1|1|4" 		compoundChildInactive="false"/>
+			<objectChange node="0>1|1|5" 		compoundChildInactive="false"/>
+			<objectChange node="0>1|1|6" 		compoundChildInactive="false"/>
+			<objectChange node="0>1|1|7" 		compoundChildInactive="false"/>
+			<objectChange node="0>1|1|8" 		compoundChildInactive="false"/>
+			<objectChange node="0>1|1|9" 		compoundChildInactive="false"/>
+        </designConfiguration>
+    </designConfigurations>
+	<vehicleTypeConfigurations title="$l10n_category_leveler">
+        <vehicleTypeConfiguration name="$l10n_button_activate" price="0" vehicleType="shovelLeveler"/>
+        <vehicleTypeConfiguration name="$l10n_button_deactivate" price="0" vehicleType="shovel" isDefault="true"/>
+    </vehicleTypeConfigurations>
+	<attachable>
+        <inputAttacherJoints>
+            <inputAttacherJoint node="attacherJoint" jointType="wheelLoader" hardAttach="false" >
+                <subType name="excavatorFastCoupler" showWarning="true"/>
+            </inputAttacherJoint>
+        </inputAttacherJoints>
+    </attachable>
+    <fillUnit>
+        <fillUnitConfigurations>
+            <fillUnitConfiguration>
+                <fillUnits>
+                    <fillUnit shopDisplayUnit="LITER" fillTypeCategories="BULK" capacity="8000" >
+                        <exactFillRootNode node="exactFillRootNode" />
+                    </fillUnit>
+                    <fillUnit unitTextOverride="$l10n_unit_literShort" fillTypeCategories="SHOVEL" capacity="10000" showInShop="false" showOnHud="false"/>
+                </fillUnits>
+            </fillUnitConfiguration>
+        </fillUnitConfigurations>
+    </fillUnit>
+    <fillVolume>
+        <fillVolumeConfigurations>
+            <fillVolumeConfiguration>
+                <volumes>
+                    <volume node="fillVolume" maxDelta="0.5" maxAllowedHeapAngle="60" fillUnitIndex="1" maxSubDivEdgeLength="0.6" />
+                </volumes>
+            </fillVolumeConfiguration>
+        </fillVolumeConfigurations>
+        <loadInfos>
+            <loadInfo>
+                <node node="fillVolumeLoadNode" width="2" length="0.5" />
+            </loadInfo>
+        </loadInfos>
+        <unloadInfos>
+            <unloadInfo>
+                <node node="fillVolumeUnloadNode" width="2" length="0.5" />
+            </unloadInfo>
+        </unloadInfos>
+    </fillVolume>
+    <dischargeable requiresTipOcclusionArea="false">
+		<dischargeableConfigurations>
+            <dischargeableConfiguration name="$l10n_configuration_valueDefault" requiresTipOcclusionArea="false">
+				<dischargeNode node="dischargeNode" fillUnitIndex="1" emptySpeed="16000" >
+					<raycast node="dischargeNode" maxDistance="30" useWorldNegYDirection="true" yOffset="2"/>
+					<info width="2.5" length="1" zOffset="0.3" yOffset="0.6"/>
+					<effects>
+						<effectNode effectClass="TipEffect">
+							<effectNode effectNode="emitterShape" effectClass="ParticleEffect" materialType="unloadingParticle"/>
+							<effectNode effectNode="grainEffect" materialType="unloading" fadeTime="0.5" alignXAxisToWorldY="true" extraDistance="0.15"/>
+						</effectNode>
+						<effectNode effectNode="smokeEffect" materialType="unloadingSmoke" fadeTime="0.5" />
+					</effects>
+				</dischargeNode>
+			</dischargeableConfiguration>
+		</dischargeableConfigurations>
+    </dischargeable>
+    <shovel>
+        <shovelNode node="shovelNode" fillUnitIndex="1" loadInfoIndex="1" width="2.5" length="0.5" needsMovement="true" maxPickupAngle="140"/>
+        <dischargeInfo node="dischargeNode" minSpeedAngle="140" maxSpeedAngle="150" />
+    </shovel>
+    <leveler fillUnitIndex="2" maxFillLevelPerMS="30">
+        <levelerNode node="levelerNode" width="2.6" zOffset="0.2" minDropWidth="1" maxDropWidth="2.5" minDropDirOffset="1" maxDropDirOffset="1.5" minFillLevel="0.85">
+            <smoothing allowed="true" radius="0.5" overlap="1.7" direction="0"/>
+        </levelerNode>
+        <pickUpDirection>-1</pickUpDirection>
+    </leveler>
+    <suspensions>
+        <suspension node="levelerNode" weight="150" minTranslation="0 -0.5 0.0" maxTranslation="0.0 0.5 0.0" suspensionParametersX="20 4" suspensionParametersY="1 1" suspensionParametersZ="20 4" serverOnly="true"/>
+    </suspensions>
+    <ai>
+        <agentAttachment width="2.4" length="2.9" lengthOffset="0.05" height="2.3"/>
+    </ai>
+    <foliageBending>
+        <bendingNode minX="-1.2" maxX="1.2" minZ="-1.4" maxZ="1.1" yOffset="0" />
+    </foliageBending>
+	<baseColorConfigurations useDefaultColors="true" defaultColorIndex="0">
+		<baseColorConfiguration materialTemplateName="LIEBHERR_GREY1" name="$l10n_uiColor_liebherrGrey"/>
+		<baseColorConfiguration materialTemplateName="LIEBHERR_YELLOW1" name="$l10n_uiColor_liebherrYellow"/>
+		<baseColorConfiguration materialTemplateName="LIEBHERR_WHITE1" name="$l10n_uiColor_liebherrWhite"/>
+        <material materialSlotName="greyMetalSlot"/>
+    </baseColorConfigurations>
+    <wearable wearDuration="480" workMultiplier="5" fieldMultiplier="2"/>
+    <washable dirtDuration="90" washDuration="1" workMultiplier="6" fieldMultiplier="2"/>
+    <i3dMappings>
+        <i3dMapping id="attacherJoint" node="0>2" />
+        <i3dMapping id="exactFillRootNode" node="0>3|0" />
+        <i3dMapping id="fillVolume" node="0>3|1|0" />
+        <i3dMapping id="fillVolumeLoadNode" node="0>3|2" />
+        <i3dMapping id="fillVolumeUnloadNode" node="0>3|3" />
+        <i3dMapping id="dischargeNode" node="0>3|4" />
+        <i3dMapping id="shovelNode" node="0>3|5" />
+        <i3dMapping id="levelerNode" node="0>3|6" />
+        <i3dMapping id="grainEffect" node="0>4|0" />
+        <i3dMapping id="smokeEffect" node="0>4|1" />
+        <i3dMapping id="emitterShape" node="0>4|2" />
+    </i3dMappings>
+</vehicle>

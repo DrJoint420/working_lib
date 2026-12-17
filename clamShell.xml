@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<vehicle type="shovel">
+    <annotation>Copyright (C) GIANTS Software GmbH, All Rights Reserved.</annotation>
+    <storeData>
+        <name>
+			<en>GMZ 120</en>
+		</name>
+        <specs>
+			<combination xmlFilename="liebherrLH110.xml"/>
+            <combination filterCategory="forestryExcavators"/>
+        </specs>
+        <functions>
+            <function>$l10n_function_frontloaderShovel</function>
+        </functions>
+        <image>store_clamshell.png</image>
+        <price>24000</price>
+        <lifetime>600</lifetime>
+        <rotation>0</rotation>
+        <brand>LIEBHERR</brand>
+        <category>forestryExcavatorTools</category>	
+        <shopTranslationOffset>0 -0.5 0</shopTranslationOffset>
+		<shopHeight>3.5</shopHeight>
+		<shopLoadingDelay initial="0.1"/>
+        <vertexBufferMemoryUsage>530688</vertexBufferMemoryUsage>
+        <indexBufferMemoryUsage>162560</indexBufferMemoryUsage>
+        <textureMemoryUsage>1507328</textureMemoryUsage>
+        <audioMemoryUsage>0</audioMemoryUsage>
+        <instanceVertexBufferMemoryUsage>0</instanceVertexBufferMemoryUsage>
+        <instanceIndexBufferMemoryUsage>0</instanceIndexBufferMemoryUsage>
+    </storeData>
+   <base>
+        <typeDesc>$l10n_typeDesc_wheelLoaderTool</typeDesc>
+        <filename>clamShell.i3d</filename>
+        <size width="3.1" length="2.8" height="3.7" heightOffset="0"/>
+		<components>
+            <component centerOfMass="0 4.086 0"  solverIterationCount="20" mass="1500" />
+            <component centerOfMass="0 -0.5 0" solverIterationCount="20" mass="1500" />
+<joint component1="1" component2="2" node="clawColJoint" nodeActor1="clawJointActor" rotLimit="0 50 90" rotLimitSpring="0 1 1" rotLimitDamping="0 6 8" transLimitSpring="60000 60000 60000" transLimitDamping="100 100 100" maxRotDriveForce="0.5 0.5 0.5" rotDriveVelocity="0 0 0" zRotationNode="zRot"/>
+        </components>
+        <schemaOverlay attacherJointPosition="0 0" name="IMPLEMENT" />
+        <mapHotspot type="TOOL" />       
+    </base>
+	<designConfigurations title="$l10n_configuration_materialCollison" isYesNoOption="true">
+		<designConfiguration name="$l10n_configuration_valueYes" price="0">
+            <objectChange node="1>0|3|0|1|0" 		compoundChildInactive="false"/>
+            <objectChange node="1>0|3|0|1|1" 		compoundChildInactive="false"/>
+            <objectChange node="1>0|3|0|1|2" 		compoundChildInactive="false"/>
+            <objectChange node="1>0|3|0|1|3" 		compoundChildInactive="false"/>
+            <objectChange node="1>0|3|0|1|4" 		compoundChildInactive="false"/>
+            <objectChange node="1>0|3|0|1|5" 		compoundChildInactive="false"/>
+            <objectChange node="1>0|3|0|1|6" 		compoundChildInactive="false"/>
+            <objectChange node="1>0|3|0|1|7" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|1|0" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|1|1" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|1|2" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|1|3" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|1|4" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|1|5" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|1|6" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|1|7" 		compoundChildInactive="false"/>
+			<objectChange node="shovelNodeTrans" 	translationActive="0 0 -0.4"/>
+        </designConfiguration>
+        <designConfiguration name="$l10n_configuration_valueNo" price="0" isDefault="true">
+			<objectChange node="1>0|3|0|2|0" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|0|2|1" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|0|2|2" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|0|2|3" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|0|2|4" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|0|2|5" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|0|2|6" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|0|2|7" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|2|0" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|2|1" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|2|2" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|2|3" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|2|4" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|2|5" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|2|6" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|1|2|7" 		compoundChildInactive="false"/>
+			<objectChange node="shovelNodeTrans" 	translationActive="0 0 0"/>
+        </designConfiguration>
+	</designConfigurations>	
+    <attachable>
+        <inputAttacherJoints>
+            <inputAttacherJoint node="attacherJoint" jointType="dangleAttacher" >
+                <subType name="excavatorFastCoupler" showWarning="true"/>
+            </inputAttacherJoint>
+        </inputAttacherJoints>
+		<support animationName="moveSupport" delayedOnLoad="true" />
+    </attachable>
+	<dynamicallyLoadedParts>
+        <dynamicallyLoadedPart node="1|0" linkNode="hydraulicConnector01" filename="$data/shared/connectionHoses/connectors.i3d" />
+        <dynamicallyLoadedPart node="1|0" linkNode="hydraulicConnector02" filename="$data/shared/connectionHoses/connectors.i3d" />
+    </dynamicallyLoadedParts>
+    <connectionHoses>
+        <hose inputAttacherJointIndices="1" type="CABLE_BUNDLE" node="hydraulicOut" length="3.5" diameter="0.06" straighteningFactor="2" isTwoPointHose="true">
+            <objectChange node="detachedHoses" visibilityActive="false" visibilityInactive="true"/>
+			<objectChange node="attachedHoses" visibilityActive="true" visibilityInactive="false"/>
+        </hose>
+        <hose inputAttacherJointIndices="1" type="CABLE_BUNDLE" node="hydraulicIn" length="3.5" diameter="0.06" straighteningFactor="2" isTwoPointHose="true">
+        </hose>
+	<!-- clamshell hydraulic hoses -->
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|0|0|0|0|0|2|1"  length="0.5" diameter="0.03" minCenterPointAngle="30" straighteningFactor="1.4" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|0|0|0|0|0|6|0" straighteningFactor="0.6"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|0|0|0|0|0|2|2"  length="1" diameter="0.03" minCenterPointAngle="30" straighteningFactor="2.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|0|0|0|0|0|6|1" straighteningFactor="2.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|0|0|0|0|0|3|1"  length="0.5" diameter="0.03" minCenterPointAngle="30" straighteningFactor="1.4" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|0|0|0|0|0|6|2" straighteningFactor="0.6"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|0|0|0|0|0|3|2"  length="1" diameter="0.03" minCenterPointAngle="30" straighteningFactor="2.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|0|0|0|0|0|6|3" straighteningFactor="2.5"/>
+        </localHose>
+    </connectionHoses>
+	<animations>
+        <animation name="moveSupport">
+			<part node="bucketLeftPhysics" startTime="0" endTime="0.5" startRot="83.5 90 0" endRot="40 90 0"/>
+			<part node="bucketRightPhysics" startTime="0" endTime="0.5" startRot="83.5 -90 0" endRot="40 -90 0"/>
+			<part componentJointIndex="1" startTime="0" endTime="0.2"  startRotlimit="0 50 90" endRotMinLimit="0 0 0" endRotMaxLimit="0 0 0"/>
+			<part componentJointIndex="1" startTime="0" endTime="0.2" startRotLimitSpring="0 1 1" startRotLimitDamping="0 3 10" endRotLimitSpring="0 0 0" endRotLimitDamping="0 0 0"/>
+			<part componentIndex="2" startTime="0" endTime="0.001" startCenterOfMass="0 -0.2 0" endCenterOfMass="0 -3 0"/>
+        </animation>
+		<animation name="grabberAnimation">
+            <part node="dischargeNode"  startTime="0" endTime="1" startRot="-90 0 180" endRot="-178.5 0 180"/>
+            <part node="shovelNode"  startTime="0" endTime="1" startRot="-90 0 180" endRot="-178.5 0 180" startTrans="0 -0.1 0.5" endTrans="0 -0.1 -0.5"/>
+            <part node="grainEffect"  startTime="0.4" endTime="1" startScale="2.8 1 1" endScale="0.8 1 1"/>
+            <part node="emitterShape"  startTime="0.4" endTime="1" startScale="5 1 1" endScale="1 1 1"/>
+        </animation>
+		<animation name="fillLevel">
+			<part componentIndex="2" startTime="0" endTime="1" startCenterOfMass="0 -0.2 0" endCenterOfMass="0 -0.3 0"/>
+			<!-- <part node="1>1|0"  startTime="0" endTime="1" startTrans="0 0 0" endTrans="0 -2 0"/> -->
+        </animation>
+    </animations>
+    <cylindered>
+        <movingTools>
+			<movingTool node="clawJointActorRot" playSound="true" isConsumingPower="true">
+                <controls axis="AXIS_CRANE_TOOL2" invertAxis="true" mouseSpeedFactor="1" iconName="GRABBER_ROTATE_Y" />
+                <rotation rotSpeed="-60" rotAcceleration="200" rotationAxis="2"/>
+                <componentJoint index="1" anchorActor="1"/>
+            </movingTool>
+			<movingTool node="bucketLeftPhysics" playSound="true" isConsumingPower="true">
+                <controls axis="AXIS_CRANE_TOOL" invertAxis="false" mouseSpeedFactor="1" iconName="GRABBER_OPEN_CLOSE"/>
+                <rotation rotSpeed="-40" rotAcceleration="400" rotMin="-5" rotMax="83.5" startRot="40" rotationAxis="1"/>
+                <dependentMovingTool node="bucketRightPhysics" speedScale="1" />
+				<dependentAnimation name="grabberAnimation" minValue="-5" maxValue="83.5" rotationAxis="1" invert="false"/>
+            </movingTool>
+            <movingTool node="bucketRightPhysics" playSound="true">
+                <rotation rotSpeed="-40" rotAcceleration="400" rotMin="-5" rotMax="83.5" startRot="40" rotationAxis="1"/>
+            </movingTool>
+        </movingTools>
+        <movingParts>
+			<movingPart node="clawJoint1" referencePoint="grabArmRotRef" referenceFrame="clawJoint01RefFrame" isActiveDirty="true" limitedAxis="1" maxUpdateDistance="100"/>
+			<movingPart node="clawJoint2" referencePoint="grabArmRotRef" referenceFrame="clawJoint02RefFrame" isActiveDirty="true" limitedAxis="1" maxUpdateDistance="100"/>
+			<movingPart node="grabYRot" referencePoint="grabYRefFrame" referenceFrame="grabYRefFrame" isActiveDirty="true" limitedAxis="3" maxUpdateDistance="100">
+                <dependentPart node="bucketLeft"/>
+            </movingPart>
+			<movingPart node="bucketLeft" referencePoint="bucketLeftRef" referenceFrame="bucketLeftRef" limitedAxis="1">
+                <dependentPart node="bucketRight"/>
+            </movingPart>
+			<movingPart node="bucketRight" referencePoint="bucketRightRef" referenceFrame="bucketRightRef" limitedAxis="1"/>
+			<movingPart node="bucketLeftHydraulic" referencePoint="bucketLeftHydraulicRef" referenceFrame="bucketLeftHydraulicRef" isActiveDirty="true" maxUpdateDistance="300" limitedAxis="1">
+                <translatingPart node="bucketLeftHydraulicPunch"/>
+            </movingPart>
+			<movingPart node="bucketRightHydraulic" referencePoint="bucketRightHydraulicRef" referenceFrame="bucketRightHydraulicRef" isActiveDirty="true" maxUpdateDistance="300" limitedAxis="1">
+                <translatingPart node="bucketRightHydraulicPunch"/>
+            </movingPart>
+			<movingPart node="shovelRotY" referenceFrame="shovelRotYRef" alignToWorldY="true" isActiveDirty="true" maxUpdateDistance="300"/>
+			<movingPart node="grainEffectRotY" referenceFrame="grainEffectRotYRef" alignToWorldY="true" isActiveDirty="true" maxUpdateDistance="300"/>
+        </movingParts>
+	    <sounds>
+			<actionSound template="hydraulicOpen05"  	pitchScale="1.1" volumeScale="3" 	linkNode="clawJointActorRot" 	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="clawJointActorRot"     fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"           pitchScale="0.7" volumeScale="2" 	linkNode="clawJointActorRot" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="clawJointActorRot" />
+            <actionSound template="cylinderPunch"       pitchScale="1"   volumeScale="1" 	linkNode="clawJointActorRot" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="clawJointActorRot" />
+			
+			<actionSound template="hydraulicOpen04"    	pitchScale="1.4" volumeScale="4" 	linkNode="bucketLeftPhysics" 		actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="bucketLeftPhysics"     	fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"           pitchScale="0.7" volumeScale="2" 	linkNode="bucketLeftPhysics" 		actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="bucketLeftPhysics" />
+            <actionSound template="cylinderPunch"       pitchScale="1"   volumeScale="1" 	linkNode="bucketLeftPhysics" 		actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="bucketLeftPhysics" />
+	   </sounds>
+	</cylindered>
+	<fillUnit>
+        <fillUnitConfigurations>
+            <fillUnitConfiguration price="0">
+                <fillUnits>
+					<fillUnit shopDisplayUnit="LITER" fillTypeCategories="BULK" capacity="10000" >
+						<dashboard displayType="ANIMATION" valueType="fillLevel" animName="fillLevel"/>
+                        <exactFillRootNode node="exactFillRootNode" />
+						<fillRootNode node="0>"/>
+						<fillMassNode node="0>"/>
+                    </fillUnit>
+                </fillUnits>
+            </fillUnitConfiguration>
+        </fillUnitConfigurations>
+    </fillUnit>
+	<fillVolume>
+        <fillVolumeConfigurations>
+            <fillVolumeConfiguration>
+                <volumes>
+                   <volume node="fillVolume" maxAllowedHeapAngle="10" fillUnitIndex="1" />				
+                </volumes>
+            </fillVolumeConfiguration>
+        </fillVolumeConfigurations>
+        <loadInfos>
+            <loadInfo>
+                <node node="fillVolumeLoadNode" width="2" length="0.5" />
+            </loadInfo>
+        </loadInfos>
+        <unloadInfos>
+            <unloadInfo>
+                <node node="fillVolumeUnloadNode" width="2" length="0.5" />
+            </unloadInfo>
+        </unloadInfos>
+    </fillVolume>
+	<dashboard maxUpdateDistance="300">
+        <groups>
+            <group name="MOTOR_ACTIVE" isMotorStarting="true" isMotorRunning="true"/>
+        </groups>
+    </dashboard>
+	<dischargeable requiresTipOcclusionArea="false">
+        <dischargeNode node="dischargeNode" fillUnitIndex="1" emptySpeed="20000" >
+            <raycast node="dischargeNode" maxDistance="30" useWorldNegYDirection="true" yOffset="2"/>
+            <info width="2.5" length="0.5" zOffset="0" yOffset="1"/>
+            <effects>
+				<effectNode effectClass="TipEffect">
+					<effectNode effectNode="grainEffect" materialType="unloading" fadeTime="0.5" extraDistance="0.15"/>
+					<effectNode effectNode="emitterShape" effectClass="ParticleEffect" materialType="unloadingParticle"/>
+				</effectNode>
+				<effectNode effectNode="smokeEffect" materialType="unloadingSmoke" fadeTime="0.5" />
+			</effects>
+			<movingToolActivation isInverted="true" node="bucketLeftPhysics" openFactor="0.2"/>
+        </dischargeNode>
+    </dischargeable>
+	<shovel>
+        <shovelNode node="shovelNode" fillUnitIndex="1" loadInfoIndex="1" width="2.6" length="1.5" needsMovement="true" maxPickupAngle="110">
+			<movingToolActivation isInverted="true" node="bucketLeftPhysics" openFactor="0.001"/>
+		</shovelNode>
+        <dischargeInfo node="dischargeNode" minSpeedAngle="110" maxSpeedAngle="140" />
+    </shovel>
+	<ai>
+        <agentAttachment width="3.1" length="2.8" height="3.7" heightOffset="0.5"/>
+    </ai>
+	<foliageBending>
+		<bendingNode minX="-1.4" maxX="1.4" minZ="-0.1" maxZ="1.3" yOffset="0" node="1>0|3|0|3"/>
+		<bendingNode minX="-1.4" maxX="1.4" minZ="0" maxZ="0.9" yOffset="0" node="1>0|3|0|4"/>
+		<bendingNode minX="-1.4" maxX="1.4" minZ="-0.1" maxZ="1.3" yOffset="0" node="1>0|3|1|3"/>
+		<bendingNode minX="-1.4" maxX="1.4" minZ="0" maxZ="0.9" yOffset="0" node="1>0|3|1|4"/>
+    </foliageBending>
+	<baseColorConfigurations useDefaultColors="true" defaultColorIndex="0">
+		<baseColorConfiguration materialTemplateName="LIEBHERR_GREY1" name="$l10n_uiColor_liebherrGrey"/>
+		<baseColorConfiguration materialTemplateName="LIEBHERR_YELLOW1" name="$l10n_uiColor_liebherrYellow"/>
+		<baseColorConfiguration materialTemplateName="LIEBHERR_WHITE1" name="$l10n_uiColor_liebherrWhite"/>
+        <material materialSlotName="greyMetalSlot"/>
+    </baseColorConfigurations>
+    <wearable wearDuration="480" workMultiplier="5" fieldMultiplier="2"/>
+    <washable dirtDuration="90" washDuration="1" workMultiplier="6" fieldMultiplier="2"/>
+	<i3dMappings>
+        <i3dMapping id="clawColJointRot" node="0>0|3" />
+		<i3dMapping id="clawColJoint" node="0>0|3|0" />
+		<i3dMapping id="zRot" node="0>0|3|0|0" />
+		<i3dMapping id="clawJoint1" node="0>0|4|0" />
+        <i3dMapping id="clawJoint2" node="0>0|4|0|0|0" />
+        <i3dMapping id="grabYRot" node="0>0|4|0|0|0|0" />
+        <i3dMapping id="grabArmRotRef" node="1>0|1" />
+        <i3dMapping id="clawJoint01RefFrame" node="0>0|5" />
+        <i3dMapping id="clawJoint02RefFrame" node="0>0|5|0" />
+        <i3dMapping id="grabYRefFrame" node="1>0|2" />
+        <i3dMapping id="bucketLeftPhysics" node="1>0|3|0" />
+        <i3dMapping id="bucketRightPhysics" node="1>0|3|1" />
+        <i3dMapping id="bucketLeft" node="0>0|4|0|0|0|0|0|0" />
+        <i3dMapping id="bucketRight" node="0>0|4|0|0|0|0|0|1" />
+        <i3dMapping id="bucketLeftRef" node="1>0|3|0|0" />
+        <i3dMapping id="bucketRightRef" node="1>0|3|1|0" />
+        <i3dMapping id="bucketLeftHydraulic" node="0>0|4|0|0|0|0|0|2" />
+        <i3dMapping id="bucketLeftHydraulicPunch" node="0>0|4|0|0|0|0|0|2|0" />
+        <i3dMapping id="bucketLeftHydraulicRef" node="0>0|4|0|0|0|0|0|0|0" />
+        <i3dMapping id="bucketRightHydraulic" node="0>0|4|0|0|0|0|0|3" />
+        <i3dMapping id="bucketRightHydraulicPunch" node="0>0|4|0|0|0|0|0|3|0" />
+        <i3dMapping id="bucketRightHydraulicRef" node="0>0|4|0|0|0|0|0|1|0" />
+        <i3dMapping id="exactFillRootNode" node="0>0|4|0|0|0|0|0|5|0" />
+        <i3dMapping id="fillVolume" node="0>0|4|0|0|0|0|0|4|0" />
+        <i3dMapping id="fillVolumeLoadNode" node="0>0|4|0|0|0|0|0|4|1" />
+        <i3dMapping id="fillVolumeUnloadNode" node="0>0|4|0|0|0|0|0|4|2" />
+		<i3dMapping id="shovelRotY" node="1>0|4" />
+		<i3dMapping id="shovelRotYRef" node="1>0|5" />
+		<i3dMapping id="dischargeNode" node="1>0|4|1|0" />
+		<i3dMapping id="shovelNodeTrans" node="1>0|4|0" />
+		<i3dMapping id="shovelNode" node="1>0|4|0|0" />
+		<i3dMapping id="grainEffectRotY" node="0>0|4|0|0|0|0|0|7|0" />
+		<i3dMapping id="grainEffectRotYRef" node="0>0|4|0|0|0|0|0|7|1" />
+		<i3dMapping id="grainEffect" node="0>0|4|0|0|0|0|0|7|0|0" />
+		<i3dMapping id="smokeEffect" node="0>0|4|0|0|0|0|0|7|0|1" />
+		<i3dMapping id="emitterShape" node="0>0|4|0|0|0|0|0|7|2" />
+		<i3dMapping id="logGrab_component1"                         node="0>" />
+		<i3dMapping id="logGrab_component2"                         node="1>" />
+		<i3dMapping id="attacherJoint"                      node="0>0|1|0" />
+		<i3dMapping id="hydraulicOut"                             node="0>0|4|0|0|0|1|1" />
+		<i3dMapping id="hydraulicIn"                              node="0>0|4|0|0|0|1|0" />
+		<i3dMapping id="clawJointActorRot"                 node="1>0|0" />
+		<i3dMapping id="clawJointActor"                 node="1>0|0|0" />
+		<i3dMapping id="detachedHoses" node="0>0|4|0|0|0|1|2" />
+		<i3dMapping id="attachedHoses" node="0>0|4|0|0|0|1|3" />
+		<i3dMapping id="hydraulicConnector01" node="0>0|4|0|0|0|1|2|0" />
+		<i3dMapping id="hydraulicConnector02" node="0>0|4|0|0|0|1|2|1" />
+	</i3dMappings>
+</vehicle>

@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="114">
+    <author>kenny456</author>
+    <version>1.0.0.0</version>
+    <title>
+        <en>Liebherr LH110 C Gantry</en>
+        <de>Liebherr LH110 C Portal</de>
+    </title>
+<description>
+<en>
+<![CDATA[
+This pack contains Liebherr LH110 C Gantry excavator and 5 different attachments for various work.
+It can attach all atachments included in my Excavator Attachments mod (https://www.farming-simulator.com/mod.php?mod_id=311962) and all attachments from my other mods.
+
+Liebherr LH110 C Gantry
+Shop category: Excavators
+Price:   $420,000
+Max. speed:  8 kph
+Power:   640 HP
+Configurations:
+- Tinted windows
+- Easy arm control
+- Beacons
+- Outdoor camera target (chassis or cab)
+- Body color
+- Cab color
+- Interior color
+- Tracks color
+
+Default controls:
+Activate / deactivate fast coupler auto tilt - IMPLEMENT_EXTRA3 (key Y)
+Cab rising / lowering  - AXIS_CRANE_ARM2, AXIS_CRANE_ARM3 (control group 2)
+
+All attachments have color configurations.
+
+2 log grapples (Fixed or dangle attacher)
+Shop category: Excavators Tools
+Price:   $30,000
+
+GMZ 120 (Clamshell Bucket)
+Category: Excavator Tools
+Price:   $24,000
+Capacity: 10000 liters
+Configurations:
+-Collision with materials (yes or no)
+
+Orange peel grapple
+Shop category: Excavators Tools
+Price:   $26,000
+Capacity: 8000 liters
+
+Universal bucket
+Shop category: Excavators Tools
+Price:   $14,000
+Capacity: 8000 liters
+Configurations:
+- Leveler function (yes or no)
+- Collision with materials (yes or no)
+]]>
+</en>
+<de>
+<![CDATA[
+Dieses Paket enthält den Liebherr LH110 C Gantry-Bagger sowie 5 verschiedene Anbaugeräte für diverse Arbeiten.
+Er ist kompatibel mit allen Anbaugeräten aus meinem „Excavator Attachments“-Mod (https://www.farming-simulator.com/mod.php?mod_id=311962) sowie mit Anbaugeräten aus meinen anderen Mods.
+
+Liebherr LH110 C Gantry
+Shop-Kategorie: Bagger
+Preis: 420.000 €
+Höchstgeschwindigkeit: 8 km/h
+Leistung: 640 PS
+Konfigurationen:
+- Getönte Scheiben
+- Einfache Armsteuerung
+- Rundumleuchten
+- Zielpunkt für Außenkamera (Fahrgestell oder Kabine)
+- Farbe des Aufbaus
+- Farbe der Kabine
+- Farbe des Innenraums
+- Farbe der Ketten
+
+Standard-Steuerung:
+Automatische Neigung des Schnellwechslers aktivieren/deaktivieren – IMPLEMENT_EXTRA3 (Taste Y)
+Heben/Senken der Kabine – AXIS_CRANE_ARM2, AXIS_CRANE_ARM3 (Steuergruppe 2)
+
+Alle Anbaugeräte verfügen über Farbkonfigurationen.
+
+2 Holzgreifer (feste oder pendelnde Aufhängung)
+Shop-Kategorie: Bagger-Anbaugeräte
+Preis: 30.000 €
+
+GMZ 120 (Zweischalengreifer)
+Kategorie: Bagger-Anbaugeräte
+Preis: 24.000 €
+Kapazität: 10.000 Liter
+Konfigurationen:
+- Kollision mit Materialien (ja oder nein)
+
+Mehrschalengreifer (Polypgreifer)
+Shop-Kategorie: Bagger-Anbaugeräte
+Preis: 26.000 €
+Kapazität: 8.000 Liter
+
+Universalschaufel
+Shop-Kategorie: Bagger-Anbaugeräte
+Preis: 14.000 €
+Kapazität: 8.000 Liter
+Konfigurationen:
+- Planierfunktion (ja oder nein)
+- Kollision mit Materialien (ja oder nein)
+]]>
+</de>
+</description>
+    <iconFilename>icon_liebherrLH110.png</iconFilename>
+	<multiplayer supported="true"/>
+	<vehicleTypes>
+        <type name="liebherrLH110" parent="baseDrivable" className="Vehicle" filename="$dataS/scripts/vehicles/Vehicle.lua">
+			<specialization name="foldable" />
+			<specialization name="fillVolume" />
+			<specialization name="dischargeable" />
+			<specialization name="trailer" />
+			<specialization name="tensionBelts" />
+			<specialization name="powerConsumer" />
+        </type>
+    </vehicleTypes>
+	<materialTemplates>
+		<template name="LIEBHERR_GREY1" brand="LIEBHERR" title="l10n_ui_colorGrey" colorScale="0.07 0.08 0.09"/>
+		<template name="LIEBHERR_WHITE1" brand="LIEBHERR" title="l10n_ui_colorWhite" colorScale="0.7 0.7 0.7"/>
+		<template name="LIEBHERR_INTERIORGREY1" brand="LIEBHERR" title="l10n_ui_colorGrey" colorScale="0.1 0.11 0.12"/>
+		<template name="LIEBHERR_INTERIORGREYDARK1" brand="LIEBHERR" title="l10n_ui_colorGrey" colorScale="0.065 0.07 0.075"/>
+    </materialTemplates>
+	<l10n>
+		<text name="uiColor_liebherrGrey">
+			<en>Liebherr Grey</en>
+			<de>Liebherr Grau</de>
+		</text>
+		<text name="uiColor_liebherrYellow">
+			<en>Liebherr Yellow</en>
+			<de>Liebherr Gelb</de>
+		</text>
+		<text name="uiColor_liebherrWhite">
+			<en>Liebherr White</en>
+			<de>Liebherr Weiß</de>
+		</text>
+		<text name="uiColorGreyInterior">
+			<en>Liebherr Interior Grey</en>
+			<de>Liebherr Interieur Grau</de>
+		</text>
+		<text name="mainColor2">
+			<en>Main Color 2</en>
+			<de>Hauptfarbe 2</de>
+		</text>
+		<text name="cabColor">
+			<en>Cab Color</en>
+			<de>Fahrerhausfarbe</de>
+		</text>
+		<text name="interiorColor">
+			<en>Interior Color</en>
+			<de>Innenraumfarbe</de>
+		</text>
+		<text name="tracksColor">
+			<en>Tracks Color</en>
+			<de>Spurenfarbe</de>
+		</text>
+		<text name="function_liebherrLH110">
+			<en>This excavator can be used for various work.</en>
+			<de>Dieser Bagger kann für verschiedene Arbeiten eingesetzt werden.</de>
+		</text>
+		<text name="configuration_materialCollison">
+			<en>Collision with materials</en>
+			<de>Kollision mit Materialien</de>
+		</text>
+		<text name="configurationEasyArm">
+			<en>Easy arm control</en>
+			<de>Einfache Armsteuerung</de>
+		</text>
+		<text name="controlGroup_cab">
+			<en>Cab</en>
+			<de>Kabine</de>
+		</text>
+		<text name="activateFastCouplerAutoTilt">
+			<en>Activate fast coupler auto tilt</en>
+			<de>Aktivieren Sie die automatische Neigung der Schnellkupplung</de>
+		</text>
+		<text name="deactivateFastCouplerAutoTilt">
+			<en>Deactivate fast coupler auto tilt</en>
+			<de>Deaktivieren der automatischen Neigung des Schnellwechslers</de>
+		</text>
+		<text name="configuration_cameraTarget">
+			<en>Outdoor camera target</en>
+			<de>Ziel der Außenkamera</de>
+		</text>
+		<text name="configuration_cameraChassis">
+			<en>Chassis</en>
+			<de>Chassis</de>
+		</text>
+		<text name="configuration_cameraBody">
+			<en>Cab</en>
+			<de>Kabine</de>
+		</text>
+	</l10n>
+	<brands>
+        <brand name="LIEBHERR" title="Liebherr" image="brand_liebherr.dds"/>
+    </brands>
+    <storeItems>
+		<storeItem xmlFilename="liebherrLH110.xml"/>
+		<storeItem xmlFilename="logGrab.xml"/>
+		<storeItem xmlFilename="logGrabFixed.xml"/>
+		<storeItem xmlFilename="clamShell.xml"/>
+		<storeItem xmlFilename="peelGrapple.xml"/>
+		<storeItem xmlFilename="bucket.xml"/>
+    </storeItems>
+	<jointTypes>
+        <jointType name="armAttacher"/>
+        <jointType name="dangleAttacher"/>
+        <jointType name="woodCraneTool"/>
+    </jointTypes>
+</modDesc>

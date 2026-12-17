@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="logGrabFixed.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="10.0.13"/>
+  </Asset>
+
+  <Files>
+    <File fileId="6" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="25" filename="$data/shared/default_normal.dds"/>
+    <File fileId="26" filename="$data/shared/default_vmask.dds"/>
+    <File fileId="15" filename="$data/shared/detailLibrary/flat_normal.dds"/>
+    <File fileId="28" filename="$data/shared/detailLibrary/metallic/clear_diffuse.dds"/>
+    <File fileId="27" filename="$data/shared/detailLibrary/metallic/clear_specular.dds"/>
+    <File fileId="20" filename="$data/shared/detailLibrary/metallic/silverScratched_diffuse.dds"/>
+    <File fileId="19" filename="$data/shared/detailLibrary/metallic/silverScratched_specular.dds"/>
+    <File fileId="16" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_diffuse.dds"/>
+    <File fileId="14" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_specular.dds"/>
+    <File fileId="9" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubberBlack_diffuse.dds"/>
+    <File fileId="8" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_normal.dds"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_specular.dds"/>
+    <File fileId="3" filename="$data/shared/white_diffuse.dds"/>
+    <File fileId="17" filename="$data/vehicles/claas/frontLoader140/frontLoader_normal.png"/>
+    <File fileId="21" filename="textures/lh110_attachments01_normal.png"/>
+    <File fileId="22" filename="textures/lh110_attachments01_vmask.png"/>
+    <File fileId="4" filename="textures/lh110_attachments02_normal.png"/>
+    <File fileId="5" filename="textures/lh110_attachments02_vmask.png"/>
+    <File fileId="18" filename="textures/lh110_connectors_vmask.png"/>
+    <File fileId="29" filename="textures/lh110_decals_diffuse.png"/>
+    <File fileId="30" filename="textures/lh110_decals_vmask.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="claasFL140_silverScratched_mat" materialId="239" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="3"/>
+      <Normalmap fileId="17"/>
+      <Glossmap fileId="18"/>
+      <Custommap name="detailSpecular" fileId="19"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="20"/>
+    </Material>
+    <Material name="Default OBJ.012" materialId="240" diffuseColor="0.8 0.8 0.8 1" specularColor="0.494118 1 0">
+    </Material>
+    <Material name="i3d_default_material" materialId="241" diffuseColor="0.8 0.8 0.8 1" specularColor="0.6 1 0">
+    </Material>
+    <Material name="lh110_decals_mat" materialId="369" alphaBlending="true" customShaderId="6" customShaderVariation="vmaskUV2">
+      <Texture fileId="29"/>
+      <Normalmap fileId="25"/>
+      <Glossmap fileId="30"/>
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="16"/>
+    </Material>
+    <Material name="lh110attachments_01greyMetal_mat" materialId="243" customShaderId="6">
+      <Texture fileId="3"/>
+      <Normalmap fileId="21"/>
+      <Glossmap fileId="22"/>
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="16"/>
+      <CustomParameter name="colorScale" value="0.07 0.08 0.09"/>
+    </Material>
+    <Material name="lh110attachments_02chromeHydra_mat" materialId="244" customShaderId="6">
+      <Texture fileId="3"/>
+      <Normalmap fileId="25"/>
+      <Glossmap fileId="26"/>
+      <Custommap name="detailSpecular" fileId="27"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="28"/>
+    </Material>
+    <Material name="lh110attachments_02greyMetal_mat" materialId="245" customShaderId="6">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="16"/>
+      <CustomParameter name="colorScale" value="0.07 0.08 0.09"/>
+    </Material>
+    <Material name="lh110attachments_02rubber_mat" materialId="246" customShaderId="6">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="7"/>
+      <Custommap name="detailNormal" fileId="8"/>
+      <Custommap name="detailDiffuse" fileId="9"/>
+      <CustomParameter name="colorScale" value="0.01 0.01 0.01"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="lh110attachments_02silverScratch_mat" materialId="247" customShaderId="6">
+      <Texture fileId="3"/>
+      <Normalmap fileId="4"/>
+      <Glossmap fileId="5"/>
+      <Custommap name="detailSpecular" fileId="19"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="20"/>
+    </Material>
+    <Material name="UnnamedMaterial" materialId="248" diffuseColor="1 1 1 1">
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="logGrabFixed.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <Shape name="grab_component1" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="300" nodeId="286" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="240">
+      <TransformGroup name="empty" translation="0 1.5 0" nodeId="287"/>
+      <TransformGroup name="attachable" translation="0 1.5 0" nodeId="288">
+        <TransformGroup name="attacherJoint" translation="0.000245224 2.43358 -0.294064" rotation="90 22.3808 -90" nodeId="289"/>
+        <TransformGroup name="hydIn" translation="-0.243101 2.23701 -0.159712" rotation="123.375 -6.90366 -169.659" nodeId="290"/>
+        <TransformGroup name="hydOut" translation="0.242185 2.2359 -0.158963" rotation="123.348 7.04454 169.444" nodeId="291"/>
+        <TransformGroup name="detachedHoses" nodeId="292">
+          <TransformGroup name="hydraulicConnector01" translation="0.150582 1.37659 0.366901" rotation="90 -0 -0" nodeId="293"/>
+          <TransformGroup name="hydraulicConnector02" translation="-0.149875 1.37659 0.366901" rotation="90 -0 0" nodeId="294"/>
+          <Shape name="attachments02.027" translation="0 -1.5 0" rotation="90 -0 0" shapeId="2" nodeId="295" castsShadows="true" receiveShadows="true" materialIds="246"/>
+        </TransformGroup>
+        <TransformGroup name="attachedHoses" nodeId="296">
+          <Shape name="attachments02.028" translation="0 -1.5 0" rotation="90 -0 0" shapeId="3" nodeId="297" castsShadows="true" receiveShadows="true" materialIds="246"/>
+          <Shape name="attachments02.029" translation="0 -1.5 0" rotation="90 -0 0" shapeId="4" nodeId="298" castsShadows="true" receiveShadows="true" materialIds="246"/>
+        </TransformGroup>
+        <TransformGroup name="attacherJointWoodCrane" translation="1.72224e-07 1.97002 0" rotation="90 0 -90" nodeId="299">
+          <TransformGroup name="attacherJointWoodCrane" translation="1.17349e-07 0 0" nodeId="300"/>
+          <Shape name="attachments02.030" translation="3.47002 -1.14642e-14 -1.31135e-07" rotation="5.00896e-06 90 0" shapeId="5" nodeId="301" castsShadows="true" receiveShadows="true" materialIds="245"/>
+        </TransformGroup>
+        <Shape name="connectors.029" translation="-0.243986 2.14126 -0.0942707" rotation="90 -53.2554 90" shapeId="6" nodeId="302" castsShadows="true" receiveShadows="true" materialIds="239"/>
+        <Shape name="attachments01.009" translation="0 -1.5 0" rotation="90 -0 0" shapeId="7" nodeId="303" castsShadows="true" receiveShadows="true" materialIds="243"/>
+        <Shape name="attachments02.026" translation="0 -1.5 0" rotation="90 -0 0" shapeId="8" nodeId="304" castsShadows="true" receiveShadows="true" materialIds="247,245"/>
+      </TransformGroup>
+      <TransformGroup name="clawRotJoint" translation="0 3.37 0" nodeId="305"/>
+      <Camera name="camera" translation="7.45326 3.91273 1.30339" rotation="-1.37666 78.5362 3.62455e-06" nodeId="306" fov="60" nearClip="0.1" farClip="10000" orthographicHeight="1"/>
+      <TransformGroup name="transformPlusY1.5" translation="0 1.5 0" nodeId="307"/>
+      <Shape name="col" translation="-8.55497e-08 3.54625 3.04e-07" rotation="-5.00895e-06 -1.00179e-05 2.50792e-12" shapeId="9" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" angularDamping="0.9" density="0.001" clipDistance="300" nodeId="308" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="248"/>
+    </Shape>
+    <Shape name="grab_component2" translation="0 2.85882 0" shapeId="10" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="300" nodeId="309" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241">
+      <TransformGroup name="transform" translation="0 -0.353295 1.08918e-07" rotation="-5.00896e-06 1.86693e-05 4.07111e-13" nodeId="310">
+        <TransformGroup name="grabFront" translation="-2.38927e-07 0.107985 0.73362" rotation="180 73.9999 90" nodeId="311">
+          <TransformGroup name="grabHydraulicRef" translation="-0.172821 0.000495466 -0.343681" rotation="-106 -0.000131568 90" nodeId="312"/>
+          <Shape name="attachments01.011" translation="-0.0151837 2.47754e-07 2.71448" rotation="-16.0001 5.34002e-06 90" shapeId="11" nodeId="313" castsShadows="true" receiveShadows="true" materialIds="243"/>
+          <Shape name="attachments02.037" translation="-0.0151837 2.47754e-07 2.71448" rotation="-16.0001 5.34002e-06 90" shapeId="12" nodeId="314" castsShadows="true" receiveShadows="true" materialIds="245,247"/>
+        </TransformGroup>
+        <TransformGroup name="grabBack" translation="2.39519e-07 0.107985 -0.734903" rotation="74 4.88533e-12 -5.00897e-06" nodeId="315">
+          <TransformGroup name="grabHydraulic" translation="0.000493799 -0.171644 -0.343342" rotation="-74 3.3104e-07 -1.93267e-05" nodeId="316">
+            <TransformGroup name="grabHydraulicPunch" rotation="-5.00896e-06 3.73386e-05 -1.00179e-05" nodeId="317">
+              <Shape name="attachments02.040" translation="-0.000494023 -2.89624 0.994535" rotation="90 -7.46772e-05 2.00358e-05" shapeId="13" nodeId="318" castsShadows="true" receiveShadows="true" materialIds="245,244"/>
+            </TransformGroup>
+            <TransformGroup name="hoseStart" translation="0.132868 0.0836747 1.00007" rotation="96.2161 -1.86693e-05 180" nodeId="319"/>
+            <TransformGroup name="hoseStart" translation="-0.133 0.0841901 0.878632" rotation="93.6883 -1.86693e-05 180" nodeId="320"/>
+            <Shape name="attachments02.039" translation="-0.000493881 -2.89624 0.994535" rotation="90 -3.73386e-05 1.00179e-05" shapeId="14" nodeId="321" castsShadows="true" receiveShadows="true" materialIds="247,245"/>
+          </TransformGroup>
+          <Shape name="attachments01.012" translation="-1.10381e-08 -0.0139472 2.71483" rotation="16 -3.31029e-07 1.93267e-05" shapeId="15" nodeId="322" castsShadows="true" receiveShadows="true" materialIds="243"/>
+          <Shape name="attachments02.038" translation="-1.10381e-08 -0.0139472 2.71483" rotation="16 -3.31029e-07 1.93267e-05" shapeId="16" nodeId="323" castsShadows="true" receiveShadows="true" materialIds="245,247"/>
+        </TransformGroup>
+        <TransformGroup name="hoseEnd" translation="0.111053 0.751224 0.0030225" rotation="90 -3.73386e-05 -180" nodeId="324"/>
+        <TransformGroup name="hoseEnd" translation="-0.107166 0.75144 -0.0959147" rotation="90 -3.73386e-05 -180" nodeId="325"/>
+        <Shape name="attachments01.010" translation="1.76871e-14 -2.50552 -3.27958e-07" rotation="90 -1.86693e-05 -2.03923e-12" shapeId="17" nodeId="326" castsShadows="true" receiveShadows="true" materialIds="243"/>
+        <Shape name="attachments02.036" translation="1.76871e-14 -2.50552 -3.27958e-07" rotation="90 -1.86693e-05 -2.03923e-12" shapeId="18" nodeId="327" castsShadows="true" receiveShadows="true" materialIds="245,247"/>
+        <Shape name="decal.007" translation="1.76871e-14 -2.50552 -3.27958e-07" rotation="5.00896e-06 -1.86693e-05 -2.03923e-12" shapeId="19" clipDistance="50" nodeId="328" castsShadows="true" receiveShadows="true" materialIds="369"/>
+      </TransformGroup>
+      <TransformGroup name="transform" translation="-9.27248e-08 -1.35882 9.30676e-08" rotation="1.62844e-12 -0 1.63212e-12" nodeId="329">
+        <TransformGroup name="clawRotJointActor1" translation="9.27249e-08 1.87 -9.33414e-08" rotation="-8.14222e-12 -0 1.63212e-12" nodeId="330"/>
+        <TransformGroup name="grabJointFront" translation="9.27541e-08 1.11351 0.73362" rotation="-1.02453e-05 -1.43062e-05 -2.66598e-06" nodeId="331"/>
+        <TransformGroup name="grabJointBack" translation="9.27248e-08 1.11351 -0.734903" rotation="-2.03555e-12 -5.00889e-06 -2.44634e-12" nodeId="332"/>
+        <Shape name="logGrabTrigger" translation="1.07347e-07 -0.136118 -3.36443e-08" rotation="-5.00895e-06 90 0" shapeId="20" kinematic="true" compound="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x800" nodeId="333" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <TransformGroup name="treeDetectionNode" translation="3.68378e-07 1.18329 -1.76109" rotation="90 -5.0089e-06 2.58083e-05" nodeId="334"/>
+      </TransformGroup>
+    </Shape>
+    <Shape name="grabFront_component3" translation="2.92387e-11 2.6135 0.73362" rotation="5.12264e-06 3.25689e-12 0" shapeId="21" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="300" nodeId="335" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="248">
+      <TransformGroup name="transform" rotation="0 -6.71771e-05 0" nodeId="336">
+        <Shape name="cols.009" translation="0.165161 0.0483401 -1.18452" rotation="3.96305e-05 0.000142117 -1.70754e-06" shapeId="22" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="337" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.010" translation="0.165161 0.0483401 -1.18452" rotation="3.96305e-05 0.000142117 -1.70754e-06" shapeId="23" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="338" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.011" translation="0.165161 0.0483401 -1.18452" rotation="3.96305e-05 0.000142117 -1.70754e-06" shapeId="24" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="339" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.012" translation="0.165161 0.0483401 -1.18452" rotation="3.96305e-05 0.000142117 -1.70754e-06" shapeId="25" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="340" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.013" translation="0.165161 0.0483401 -1.18452" rotation="3.96305e-05 0.000142117 -1.70754e-06" shapeId="26" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="341" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.014" translation="0.165161 0.0483401 -1.18452" rotation="3.96305e-05 0.000142117 -1.70754e-06" shapeId="27" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="342" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.015" translation="0.165161 0.0483401 -1.18452" rotation="3.96305e-05 0.000142117 -1.70754e-06" shapeId="28" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="343" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <TransformGroup name="support" translation="-6.07679e-08 -2.59922 -0.732821" rotation="3.96305e-05 0.000142117 -1.70754e-06" nodeId="344">
+          <Shape name="cols" rotation="0 -6.51378e-12 -2.27838e-13" shapeId="29" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="345" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+          <Shape name="cols" rotation="0 -6.51378e-12 -2.27838e-13" shapeId="29" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="346" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="grabFrontRef" translation="7.59837e-06 -2.59536 -0.744387" rotation="180 74 90.0004" nodeId="347"/>
+      <TransformGroup name="foliage" translation="7.59837e-06 -2.609 -0.721733" rotation="-12.6714 -0 1.73091e-20" nodeId="348"/>
+    </Shape>
+    <Shape name="grabBack_component4" translation="0 2.6135 -0.734903" rotation="1.00809e-05 4.88533e-12 -8.10531e-13" shapeId="21" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="300" nodeId="349" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="248">
+      <TransformGroup name="transform" rotation="0 -0.000100283 0" nodeId="350">
+        <Shape name="cols.024" translation="-0.162696 0.0483406 1.18454" rotation="-180 -0.000207815 -180" shapeId="30" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="351" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.025" translation="-0.162696 0.0483406 1.18454" rotation="-180 -0.000207815 -180" shapeId="31" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="352" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.026" translation="-0.162696 0.0483406 1.18454" rotation="-180 -0.000207815 -180" shapeId="32" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="353" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.027" translation="-0.162696 0.0483406 1.18454" rotation="-180 -0.000207815 -180" shapeId="33" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="354" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.028" translation="-0.162696 0.0483406 1.18454" rotation="-180 -0.000207815 -180" shapeId="34" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="355" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.029" translation="-0.162696 0.0483406 1.18454" rotation="-180 -0.000207815 -180" shapeId="35" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="356" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <Shape name="cols.030" translation="-0.162696 0.0483406 1.18454" rotation="-180 -0.000207815 -180" shapeId="36" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="357" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        <TransformGroup name="support" translation="-6.07679e-08 -2.59922 0.733" rotation="-180 -0 -180" nodeId="358">
+          <Shape name="cols" rotation="0 -6.51378e-12 -2.27838e-13" shapeId="29" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="359" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+          <Shape name="cols" rotation="0 -6.51378e-12 -2.27838e-13" shapeId="29" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="360" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="241"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="grabBackRef" translation="0.00017171 -2.59541 0.744221" rotation="74 0.000112541 -1.36647e-06" nodeId="361"/>
+      <TransformGroup name="foliage" translation="7.59837e-06 -2.609 0.722" rotation="167.329 -8.14222e-13 -180" nodeId="362"/>
+    </Shape>
+  </Scene>
+
+</i3D>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<vehicle type="logGrab">
+    <annotation>Copyright (C) GIANTS Software GmbH, All Rights Reserved.</annotation>
+    <storeData>
+        <name>
+			<en>Log Grapple (Dangle)</en>
+			<de>Holzgreifer (Baumelnd)</de>
+		</name>
+        <specs>
+			<combination xmlFilename="liebherrLH110.xml"/>
+            <combination filterCategory="forestryExcavators"/>
+        </specs>
+        <functions>
+            <function>$l10n_function_frontloaderLogFork</function>
+        </functions>
+        <image>store_logGrab.png</image>
+        <price>30000</price>
+        <lifetime>600</lifetime>
+        <rotation>0</rotation>
+        <brand>LIEBHERR</brand>
+        <category>forestryExcavatorTools</category>	
+        <shopTranslationOffset>0 0 0</shopTranslationOffset>
+        <shopHeight>3.7</shopHeight>
+		<shopLoadingDelay initial="0.1"/>
+        <vertexBufferMemoryUsage>453376</vertexBufferMemoryUsage>
+        <indexBufferMemoryUsage>140544</indexBufferMemoryUsage>
+        <textureMemoryUsage>1966080</textureMemoryUsage>
+        <audioMemoryUsage>0</audioMemoryUsage>
+        <instanceVertexBufferMemoryUsage>0</instanceVertexBufferMemoryUsage>
+        <instanceIndexBufferMemoryUsage>0</instanceIndexBufferMemoryUsage>
+    </storeData>
+   <base>
+        <typeDesc>$l10n_typeDesc_wheelLoaderTool</typeDesc>
+        <filename>logGrab.i3d</filename>
+        <size width="1.6" length="4.2" height="4.2"/>
+		<components>
+            <component centerOfMass="0 4.086 0"  solverIterationCount="20" mass="2000" />
+            <component centerOfMass="0 -2 0" solverIterationCount="20" mass="1400" />
+            <component enterOfMass="0 0.01 0.01"     solverIterationCount="40" mass="600" />
+            <component enterOfMass="0 0.01 0.01"     solverIterationCount="40" mass="600" />
+<joint component1="1" component2="2" node="clawColJoint" nodeActor1="clawJointActor" rotLimit="0 50 90" rotLimitSpring="0 1 1" rotLimitDamping="0 6 8" transLimitSpring="60000 60000 60000" transLimitDamping="100 100 100" maxRotDriveForce="0.5 0.5 0.5" rotDriveVelocity="0 0 0" zRotationNode="zRot"/>
+			<joint component1="2" component2="3" node="grabJointFront" rotLimit="0 0 0" transLimit="0 0 0" rotLimitSpring="16000 1000000 1000000" rotLimitDamping="30 0 0" otLimitForceLimit="200 -1 -1"/>
+            <joint component1="2" component2="4" node="grabJointBack"  rotLimit="0 0 0" transLimit="0 0 0" rotLimitSpring="16000 1000000 1000000" rotLimitDamping="30 0 0" otLimitForceLimit="200 -1 -1"/>
+            <collisionPair component1="3" component2="4" enabled="false" />
+        </components>
+        <schemaOverlay attacherJointPosition="0 0" name="IMPLEMENT" />
+        <mapHotspot type="TOOL" />       
+    </base>
+    <attachable>
+        <inputAttacherJoints>
+            <inputAttacherJoint node="attacherJoint" jointType="dangleAttacher" >
+                <subType name="excavatorFastCoupler" showWarning="true"/>
+            </inputAttacherJoint>
+        </inputAttacherJoints>
+		<support animationName="moveSupport" />
+    </attachable>
+	<dynamicallyLoadedParts>
+        <dynamicallyLoadedPart node="1|0" linkNode="hydraulicConnector01" filename="$data/shared/connectionHoses/connectors.i3d" />
+        <dynamicallyLoadedPart node="1|0" linkNode="hydraulicConnector02" filename="$data/shared/connectionHoses/connectors.i3d" />
+    </dynamicallyLoadedParts>
+    <connectionHoses>
+        <hose inputAttacherJointIndices="1" type="CABLE_BUNDLE" node="hydraulicOut" length="3.5" diameter="0.05" straighteningFactor="2" isTwoPointHose="true">
+            <objectChange node="detachedHoses" visibilityActive="false" visibilityInactive="true"/>
+			<objectChange node="attachedHoses" visibilityActive="true" visibilityInactive="false"/>
+        </hose>
+        <hose inputAttacherJointIndices="1" type="CABLE_BUNDLE" node="hydraulicIn" length="3.5" diameter="0.05" straighteningFactor="2" isTwoPointHose="true">
+        </hose>
+	<!-- big grab hydraulic hoses -->
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|0|0|0|0|1|1|0|1"  length="0.5" diameter="0.03" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|0|0|0|0|1|2" straighteningFactor="1"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|0|0|0|0|1|1|0|2"  length="0.5" diameter="0.03" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|0|0|0|0|1|3" straighteningFactor="1"/>
+        </localHose>
+    </connectionHoses>
+	<animations>
+        <animation name="moveSupport">
+            <part node="2>0|7|0" startTime="0.0" endTime="0.1" startTrans="0 0 0" endTrans="0.5 0 0" startRot="0 0 0" 	endRot="13.5 0 0"/>
+            <part node="2>0|7|1" startTime="0.0" endTime="0.1" startTrans="0 0 0" endTrans="-0.5 0 0" startRot="0 0 0" 	endRot="13.5 0 0"/>
+            <part node="3>0|7|0" startTime="0.0" endTime="0.1" startTrans="0 0 0" endTrans="0.5 0 0" startRot="0 0 0" 	endRot="13.5 0 0"/>
+            <part node="3>0|7|1" startTime="0.0" endTime="0.1" startTrans="0 0 0" endTrans="-0.5 0 0" startRot="0 0 0" 	endRot="13.5 0 0"/>
+
+			<part componentJointIndex="1" startTime="0" endTime="0.1"  startRotlimit="0 50 90" endRotMinLimit="0 0 0" endRotMaxLimit="0 0 0"/>
+			<!-- <part componentJointIndex="1" startTime="0" endTime="0.1" startRotLimitSpring="5000 1 1" startRotLimitDamping="50 40 80" endRotLimitSpring="0 0 0" endRotLimitDamping="0 0 0"/> -->
+			<part componentJointIndex="1" startTime="0" endTime="0.1" startRotLimitSpring="0 1 1" startRotLimitDamping="0 40 80" endRotLimitSpring="0 0 0" endRotLimitDamping="0 0 0"/>
+			<part componentIndex="2" startTime="0" endTime="0.1" startCenterOfMass="0 -2 0" endCenterOfMass="0 -3.5 0"/>
+			<sound template="headerAttach01" startTime="0.05" direction="-1"  innerRadius="1" volumeScale="1" pitchScale="0.8" linkNode="logGrab_component1"/>
+            <sound template="clackVar6"        startTime="0.01" direction="-1"  innerRadius="1" volumeScale="5" pitchScale="0.7" linkNode="logGrab_component1"/>
+        </animation>
+    </animations>
+    <cylindered>
+        <movingTools>
+			<movingTool node="clawJointActorRot" playSound="true" isConsumingPower="true">
+                <controls axis="AXIS_CRANE_TOOL2" invertAxis="true" mouseSpeedFactor="1" iconName="GRABBER_ROTATE_Y" />
+                <rotation rotSpeed="-60" rotAcceleration="100" rotationAxis="2"/>
+                <componentJoint index="1" anchorActor="1"/>
+            </movingTool>
+			<movingTool node="grabJointFront" playSound="true" foldingConfigurationIndices="2">
+				<controls axis="AXIS_CRANE_TOOL" invertAxis="false" mouseSpeedFactor="1" iconName="GRABBER_OPEN_CLOSE"/>
+                <rotation rotSpeed="-50" rotAcceleration="400" rotMin="-60" rotMax="0" startRot="0" rotationAxis="1"/>
+				<dependentMovingTool node="grabJointBack" speedScale="1" />
+                <componentJoint index="2" anchorActor="0"/>
+				<dependentPart node="logGrabBigHydraulic"/>
+            </movingTool>
+            <movingTool node="grabJointBack" playSound="true" foldingConfigurationIndices="2">
+                <rotation rotSpeed="50" rotAcceleration="400" rotMin="0" rotMax="60" startRot="0" rotationAxis="1"/>
+                <componentJoint index="3" anchorActor="0"/>
+            </movingTool>
+        </movingTools>
+        <movingParts>
+			<movingPart node="clawJoint1" referencePoint="grabArmRotRef" referenceFrame="clawJoint01RefFrame" isActiveDirty="true" limitedAxis="1" maxUpdateDistance="100"/>
+			<movingPart node="clawJoint2" referencePoint="grabArmRotRef" referenceFrame="clawJoint02RefFrame" isActiveDirty="true" limitedAxis="1" maxUpdateDistance="100"/>
+			<movingPart node="grabYRot" referencePoint="grabYRefFrame" referenceFrame="grabYRefFrame" isActiveDirty="true" limitedAxis="3" maxUpdateDistance="100">
+                <dependentPart node="logGrabBigFront"/>
+            </movingPart>
+			<movingPart node="logGrabBigFront" referencePoint="logGrabBigFrontRef" referenceFrame="logGrabBigFrontRef" limitedAxis="1">
+                <dependentPart node="logGrabBigBack"/>
+            </movingPart>
+			<movingPart node="logGrabBigBack" referencePoint="logGrabBigBackRef" referenceFrame="logGrabBigBackRef" limitedAxis="1"/>
+			<movingPart node="logGrabBigHydraulic" referencePoint="logGrabBigHydraulicRef" referenceFrame="logGrabBigHydraulicRef" isActiveDirty="true" maxUpdateDistance="300">
+				<translatingPart node="logGrabBigHydraulicPunch"/>
+			</movingPart>
+        </movingParts>
+	    <sounds>
+			<actionSound template="hydraulicOpen05"  	pitchScale="1.1" volumeScale="3" 	linkNode="clawJointActorRot" 	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="clawJointActorRot"     fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"           pitchScale="0.7" volumeScale="2" 	linkNode="clawJointActorRot" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="clawJointActorRot" />
+            <actionSound template="cylinderPunch"       pitchScale="1"   volumeScale="1" 	linkNode="clawJointActorRot" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="clawJointActorRot" />
+			
+			<actionSound template="hydraulicOpen04"    	pitchScale="1.4" volumeScale="4" 	linkNode="grabJointFront" 		actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="grabJointFront"     	fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"           pitchScale="0.7" volumeScale="2" 	linkNode="grabJointFront" 		actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="grabJointFront" />
+            <actionSound template="cylinderPunch"       pitchScale="1"   volumeScale="1" 	linkNode="grabJointFront" 		actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="grabJointFront" />
+	   </sounds>
+	</cylindered>
+	<logGrab>
+        <grab jointNode="logGrab_component2" jointRoot="logGrab_component2" lockAllAxis="true" limitYAxis="true">
+            <trigger node="logGrabTrigger"/>
+            <claw componentJointIndex="2" axis="1" rotationOffsetThreshold="15" rotationOffsetInverted="true" rotationOffsetTime="500" dampingFactor="50">
+                <movingTool node="grabJointFront" direction="-1" closeDirection="1"/>
+            </claw>
+            <claw componentJointIndex="3" axis="1" rotationOffsetThreshold="15" rotationOffsetInverted="false" rotationOffsetTime="500" dampingFactor="50">
+                <movingTool node="grabJointBack" direction="-1" closeDirection="-1"/>
+            </claw>
+            <treeDetection node="treeDetectionNode" sizeY="3.5" sizeZ="2.6"/>
+            <!--lockAnimation name="lockTreesAnimation" speedScale="1" unlockSpeedScale="-1"/-->
+            <!--componentJointMassSetting jointIndex="1" minMass="0" maxMass="6" minMaxRotDriveForce="0.5 0.5 0.5" maxMaxRotDriveForce="0.5 25 25"/-->
+        </grab>
+    </logGrab>
+    <ai>
+        <agentAttachment width="1.6" length="4.2" height="4.2"/>
+    </ai>
+	<foliageBending>
+        <bendingNode minX="-0.65" maxX="0.65" minZ="0" maxZ="1.4" yOffset="0" node="2>2"/>
+        <bendingNode minX="-0.65" maxX="0.65" minZ="0" maxZ="1.4" yOffset="0" node="3>2"/>
+		<bendingNode minX="-0.4" maxX="0.4" minZ="-1" maxZ="1" yOffset="-1.15" node="logGrab_component2"/>
+    </foliageBending>
+	<baseColorConfigurations useDefaultColors="true" defaultColorIndex="0">
+		<baseColorConfiguration materialTemplateName="LIEBHERR_GREY1" name="$l10n_uiColor_liebherrGrey"/>
+		<baseColorConfiguration materialTemplateName="LIEBHERR_YELLOW1" name="$l10n_uiColor_liebherrYellow"/>
+		<baseColorConfiguration materialTemplateName="LIEBHERR_WHITE1" name="$l10n_uiColor_liebherrWhite"/>
+        <material materialSlotName="greyMetalSlot"/>
+    </baseColorConfigurations>
+    <wearable wearDuration="480" workMultiplier="5" fieldMultiplier="2"/>
+    <washable dirtDuration="90" washDuration="1" workMultiplier="6" fieldMultiplier="2"/>
+	<i3dMappings>
+		<i3dMapping id="logGrab_component1"                         node="0>" />
+		<i3dMapping id="logGrab_component2"                         node="1>" />
+        <i3dMapping id="clawColJointRot" node="0>0|3" />
+		<i3dMapping id="clawColJoint" node="0>0|3|0" />
+		<i3dMapping id="zRot" node="0>0|3|0|0" />
+		<i3dMapping id="clawJoint1" node="0>0|4|0" />
+        <i3dMapping id="clawJoint2" node="0>0|4|0|0|0" />
+        <i3dMapping id="grabYRot" node="0>0|4|0|0|0|0" />
+        <i3dMapping id="grabArmRotRef" node="1>0|1" />
+        <i3dMapping id="clawJoint01RefFrame" node="0>0|5" />
+        <i3dMapping id="clawJoint02RefFrame" node="0>0|5|0" />
+        <i3dMapping id="grabYRefFrame" node="1>0|2" />
+        <i3dMapping id="grabJointFront" node="1>0|3" />
+        <i3dMapping id="grabJointBack" node="1>0|4" />
+        <i3dMapping id="logGrabBigFront" node="0>0|4|0|0|0|0|1|0" />
+        <i3dMapping id="logGrabBigBack" node="0>0|4|0|0|0|0|1|1" />
+        <i3dMapping id="logGrabBigFrontRef" node="2>1" />
+        <i3dMapping id="logGrabBigBackRef" node="3>1" />
+        <i3dMapping id="logGrabBigHydraulic" node="0>0|4|0|0|0|0|1|1|0" />
+        <i3dMapping id="logGrabBigHydraulicPunch" node="0>0|4|0|0|0|0|1|1|0|0" />
+        <i3dMapping id="logGrabBigHydraulicRef" node="0>0|4|0|0|0|0|1|0|0" />
+		<i3dMapping id="attacherJoint"                      node="0>0|1|0" />
+		<i3dMapping id="hydraulicOut"                             node="0>0|4|0|0|0|1|1" />
+		<i3dMapping id="hydraulicIn"                              node="0>0|4|0|0|0|1|0" />
+		<i3dMapping id="clawJointActorRot"                 node="1>0|0" />
+		<i3dMapping id="clawJointActor"                 node="1>0|0|0" />
+		<i3dMapping id="logGrabTrigger"                     node="1>0|5" /> 
+		<i3dMapping id="treeDetectionNode"                     node="1>0|6" /> 
+		<i3dMapping id="detachedHoses" node="0>0|4|0|0|0|1|2" />
+		<i3dMapping id="attachedHoses" node="0>0|4|0|0|0|1|3" />
+		<i3dMapping id="hydraulicConnector01" node="0>0|4|0|0|0|1|2|0" />
+		<i3dMapping id="hydraulicConnector02" node="0>0|4|0|0|0|1|2|1" />
+	</i3dMappings>
+</vehicle>
