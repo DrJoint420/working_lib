@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<crawler xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../shared/xml/schema/crawler.xsd">
+    <file name="liebherrLH110.i3d" leftNode="0|0|7" rightNode="0|0|7"/>
+    <scrollerNodes>
+        <scrollerNode node="0" scrollSpeed="-0.06" scrollLength="9.98" shaderParameterName="scrollPos" shaderParameterComponent="1"/>
+    </scrollerNodes>
+</crawler>
