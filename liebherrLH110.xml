@@ -1,0 +1,1318 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<vehicle type="liebherrLH110" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/vehicle.xsd">
+    <annotation>Copyright (C) GIANTS Software GmbH, All Rights Reserved.</annotation>
+    <storeData>
+        <name>
+            <en>Liebherr LH110 C Gantry</en>
+			<de>Liebherr LH110 C Portal</de>
+		</name>
+        <specs>
+            <power>640</power>
+            <maxSpeed>10</maxSpeed>
+			<combination xmlFilename="logGrab.xml"/>
+			<combination xmlFilename="logGrabFixed.xml"/>
+			<combination xmlFilename="clamShell.xml"/>
+			<combination xmlFilename="peelGrapple.xml"/>
+			<combination xmlFilename="bucket.xml"/>
+			<combination filterCategory="forestryExcavatorTools"/>
+		</specs>
+        <functions>
+            <function>$l10n_function_liebherrLH110</function>
+        </functions>
+        <image>store_lh110.png</image>
+        <price>420000</price>
+        <lifetime>600</lifetime>
+        <rotation>0</rotation>
+        <brand>LIEBHERR</brand>
+        <category>forestryExcavators</category>
+        <shopTranslationOffset>0 0 0</shopTranslationOffset>
+        <shopRotationOffset>0 0 0</shopRotationOffset>
+        <vertexBufferMemoryUsage>4579072</vertexBufferMemoryUsage>
+        <indexBufferMemoryUsage>1269248</indexBufferMemoryUsage>
+        <textureMemoryUsage>6160384</textureMemoryUsage>
+        <audioMemoryUsage>545363</audioMemoryUsage>
+        <instanceVertexBufferMemoryUsage>0</instanceVertexBufferMemoryUsage>
+        <instanceIndexBufferMemoryUsage>0</instanceIndexBufferMemoryUsage>
+    </storeData>
+    <base>
+        <typeDesc>$l10n_typeDesc_tractor</typeDesc>
+        <filename>liebherrLH110.i3d</filename>
+        <sounds filename="sounds/lh110.xml"/>
+        <size width="8" length="20" height="12.5" lengthOffset="5"/>
+        <components>
+            <component centerOfMass="0 0.5 0" solverIterationCount="20" mass="70000" nertiaScale="10 10 10"/>
+            <component centerOfMass="0 -5 -0.3" solverIterationCount="20" mass="40000"/>
+			<component centerOfMass="0 -6 0" solverIterationCount="20" mass="1000" nertiaScale="10 10 10"/>
+			<joint component1="1" component2="2" node="componentJointBody" rotLimit="0 0 0" transLimit="0 0 0" />
+			<joint component1="1" component2="3" node="componentJointWeight" rotLimit="0 0 0" transLimit="0 0 0" />
+			<collisionPair component1="2" component2="3" enabled="false" />
+		</components>
+        <schemaOverlay attacherJointPosition="0 0" name="VEHICLE"/>
+        <mapHotspot type="TRACTOR"/>
+    </base>
+	<design3Configurations title="$l10n_configuration_windows">
+        <design3Configuration name="$l10n_configuration_valueDefault" price="0"/>
+        <design3Configuration name="$l10n_configuration_valueTinted" price="500">
+            <material materialSlotName="windowInside_mat">
+                <textures diffuse="$data/shared/windowLightDark_diffuse.png"/>
+            </material>
+            <material materialSlotName="windowOutside_mat">
+                <textures diffuse="$data/shared/windowDark_diffuse.png"/>
+            </material>
+        </design3Configuration>
+    </design3Configurations>
+	<design4Configurations title="$l10n_configuration_beacon" isYesNoOption="true">
+        <design4Configuration name="$l10n_configuration_valueNo" price="0">
+            <objectChange node="beaconLightLeft" visibilityActive="false" />
+            <objectChange node="beaconLightRight" visibilityActive="false" />
+        </design4Configuration>
+        <design4Configuration name="$l10n_configuration_valueYes" price="500" isDefault="true">
+            <objectChange node="beaconLightLeft" visibilityActive="true" />
+            <objectChange node="beaconLightRight" visibilityActive="true" />
+        </design4Configuration>
+    </design4Configurations>
+	<design5Configurations title="$l10n_configuration_cameraTarget" isYesNoOption="true">
+        <design5Configuration name="$l10n_configuration_cameraChassis" isDefault="true">
+            <objectChange node="outdoorCameraTarget" parentNodeActive="liebherrLH110_component1" />
+        </design5Configuration>
+        <design5Configuration name="$l10n_configuration_cameraBody">
+            <objectChange node="outdoorCameraTarget" parentNodeActive="liebherrLH110_component2" />
+        </design5Configuration>
+    </design5Configurations>
+	<dynamicallyLoadedParts>
+        <dynamicallyLoadedPart node="0" linkNode="extinguisher" filename="$data/shared/assets/extinguisherInterior.i3d"/>
+    </dynamicallyLoadedParts>
+	<wheels>
+		<wheelConfigurations>
+		    <wheelConfiguration name="$l10n_configuration_valueDefault" price="0" brand="LIZARD" saveId="LIZARD_DEFAULT">
+                <wheels autoRotateBackSpeed="3.0" speedDependentRotateBack="false">
+                    <wheel isLeft="true" hasTireTracks="true" hasParticles="true">
+                        <physics rotSpeed="1" restLoad="2.7" repr="wheelLeft01"  width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                        <tire tireTrackAtlasIndex="5"/>
+                    </wheel>
+                    <wheel>
+                        <physics rotSpeed="1" restLoad="4.1" repr="wheelLeft02"  width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                    </wheel>
+                    <wheel>
+                        <physics rotSpeed="1" restLoad="5.5" repr="wheelLeft03"  width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                    </wheel>
+                    <wheel>
+                        <physics rotSpeed="1" restLoad="5.5" repr="wheelLeft04"  width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                    </wheel>
+                    <wheel>
+                        <physics rotSpeed="1" restLoad="5.5" repr="wheelLeft05"  width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                    </wheel>
+                    <wheel isLeft="true" hasTireTracks="true" hasParticles="true">
+                        <physics rotSpeed="1" restLoad="6.9" repr="wheelLeft06"  width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                        <tire tireTrackAtlasIndex="5"/>
+                    </wheel>
+                    <wheel isLeft="false" hasTireTracks="true" hasParticles="true">
+                        <physics rotSpeed="1" restLoad="2.7" repr="wheelRight01" width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                        <tire tireTrackAtlasIndex="5"/>
+                    </wheel>
+                    <wheel>
+                        <physics rotSpeed="1" restLoad="4.1" repr="wheelRight02" width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                    </wheel>
+                    <wheel>
+                        <physics rotSpeed="1" restLoad="4.1" repr="wheelRight03" width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                    </wheel>
+                    <wheel>
+                        <physics rotSpeed="1" restLoad="4.1" repr="wheelRight04" width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                    </wheel>
+                    <wheel>
+                        <physics rotSpeed="1" restLoad="5.5" repr="wheelRight05" width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                    </wheel>
+                    <wheel isLeft="false" hasTireTracks="true" hasParticles="true">
+                        <physics rotSpeed="1" restLoad="6.9" repr="wheelRight06" width="1" radius="0.57" forcePointRatio="0.3" showSteeringAngle="false" initialCompression="10" suspTravel="0.05" spring="3000" damper="250" transRatio="1.0" frictionScale="4" mass="1" supportsWheelSink="false" />
+                        <tire tireTrackAtlasIndex="5"/>
+                    </wheel>
+                </wheels>
+				<crawlers>
+                    <crawler filename="tracks/crawler.xml" linkNode="crawlerNodeLeft" wheelNodes="wheelLeft06 wheelLeft01 wheelLeft02 wheelLeft03 wheelLeft04 wheelLeft05" isLeft="true"/>
+                    <crawler filename="tracks/crawler.xml" linkNode="crawlerNodeRight" wheelNodes="wheelRight06 wheelRight01 wheelRight02 wheelRight03 wheelRight04 wheelRight05" isLeft="false"/>
+                </crawlers>
+				<objectChange node="0>0|7" visibilityActive="false"/>
+            </wheelConfiguration>
+		</wheelConfigurations>
+		<ackermannSteeringConfigurations>
+            <ackermannSteering rotSpeed="60" rotMax="80" rotCenter="0 0" />
+        </ackermannSteeringConfigurations>
+    </wheels>
+	<speedRotatingParts>
+        <speedRotatingPart node="rotatingPartLeft1" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft2" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft3" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft4" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft5" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft6" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft7" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft8" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft9" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft10" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft11" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft12" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft13" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft14" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft15" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft16" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft17" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartLeft18" wheelIndex="1"/>
+        <speedRotatingPart node="rotatingPartRight1" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight2" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight3" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight4" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight5" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight6" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight7" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight8" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight9" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight10" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight11" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight12" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight13" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight14" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight15" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight16" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight17" wheelIndex="7"/>
+        <speedRotatingPart node="rotatingPartRight18" wheelIndex="7"/>
+    </speedRotatingParts>
+	<attacherJoints comboDuration="2">
+        <attacherJointConfigurations>
+			<attacherJointConfiguration  name="1">
+				<attacherJoint node="attacherJointFixed" jointType="wheelLoader" disabledByAttacherJoints="2" rootNode="liebherrLH110_component2" allowsJointLimitMovement="false" allowsLowering="false" rotLimitSpring="7500000 7500000 7500000" rotLimitDamping="5 5 5" transLimitSpring="750000 750000 750000" transLimitDamping="5 5 5" delayedObjectChangesOnAttach="true">
+					<schema position="1 0.5" rotation="0" invertX="true" />
+					<subType name="excavatorFastCoupler"  subTypeShowWarning="true"/>
+					<objectChange node="tensionBelts" 						movingPartUpdateActive="false" movingPartUpdateInactive="true" rotationActive="220 0 0" rotationInactive="0 0 0" visibilityActive="false" visibilityInactive="true" />
+					<objectChange node="0>0|5|0" 							movingPartUpdateActive="true" movingPartUpdateInactive="false"/>
+					<!-- <objectChange node="0>0|5|2" 							movingPartUpdateActive="true" movingPartUpdateInactive="false"/> -->
+					<objectChange node="1>1" 								movingToolRotMinActive="0" movingToolRotMaxActive="0" movingToolRotMinInactive="0" movingToolRotMaxInactive="0"/>
+					<objectChange node="0>0|3|0|0|0|0|0|0" 					translationActive="0 0.285 0" translationInactive="0 0.485 0"/>
+				</attacherJoint>
+				<attacherJoint node="attacherJointDangle" jointType="dangleAttacher" disabledByAttacherJoints="1 3" rootNode="liebherrLH110_component2" allowsJointLimitMovement="false" allowsLowering="false" rotLimitSpring="750000 750000 750000" rotLimitDamping="5 5 5" transLimitSpring="75000 75000 75000" transLimitDamping="5 5 5" delayedObjectChangesOnAttach="true">
+					<schema position="1 0.5" rotation="0" invertX="true" />
+					<objectChange node="1>0|1|2|9|0" 						visibilityActive="true" visibilityInactive="false"/>
+					<objectChange node="quickHitch" 						visibilityActive="false" visibilityInactive="true"/>
+					<objectChange node="quickHitchHydraulic" 				visibilityActive="false" visibilityInactive="true"/>
+					<objectChange node="quickHitchPart2" 					visibilityActive="false" visibilityInactive="true"/>
+					<objectChange node="1>0|1|2|5|6" 						visibilityActive="false" visibilityInactive="true"/>
+					<objectChange node="1>0|1|2|5|7" 						visibilityActive="false" visibilityInactive="true"/>
+					<objectChange node="quickHitchPhysics" 					rotationActive="-115 0 0" rotationInactive="-115 0 0" />
+					<objectChange node="quickHitchPhysics" 					movingToolRotMaxActive="-115" movingToolRotMinActive="-115" ovingToolRotMaxInactive="360" ovingToolRotMinInactive="-360"/>
+					<objectChange node="quickHitchPhysicsRot" 				rotationActive="0 0 0" rotationInactive="0 0 0" />
+					<objectChange node="quickHitchRot" 						rotationActive="0 0 0" rotationInactive="0 0 0" />
+					<objectChange node="quickHitchPhysicsRot" 				movingPartUpdateActive="false" movingPartUpdateInactive="true"/>
+					<objectChange node="quickHitchRot" 						movingPartUpdateActive="false" movingPartUpdateInactive="true"/>
+					<objectChange node="quickHitchColRot" 					movingPartUpdateActive="true" movingPartUpdateInactive="false" rotationInactive="90 0 0" />
+					<objectChange node="tensionBelts" 						movingPartUpdateActive="false" movingPartUpdateInactive="true" visibilityActive="false" visibilityInactive="true" translationActive="0 4 1.5" translationInactive="0 0 0"/>
+					<subType name="excavatorFastCoupler"  subTypeShowWarning="true"/>
+					<foliageBendingModifier index="4" isActive="false"/>
+					<objectChange node="0>0|5|0" 							movingPartUpdateActive="true" movingPartUpdateInactive="false"/>
+					<!-- <objectChange node="0>0|5|2" 							movingPartUpdateActive="true" movingPartUpdateInactive="false"/> -->
+					<objectChange node="1>1" 								movingToolRotMinActive="0" movingToolRotMaxActive="0" movingToolRotMinInactive="0" movingToolRotMaxInactive="0"/>
+					<objectChange node="0>0|3|0|0|0|0|0|0" 					translationActive="0 0.285 0" translationInactive="0 0.485 0"/>
+				</attacherJoint>
+				<attacherJoint node="bigBagAttacher" jointType="bigBag" rootNode="liebherrLH110_component2" allowsJointLimitMovement="false" allowsLowering="false" lowerRotLimit="5 5 90" upperRotLimit="5 5 90" upperTransLimit="0 0 0" lowerTransLimit="0 0 0" rotLimitSpring="7500 7500 7500" rotLimitDamping="1 1 1" transLimitSpring="7500 7500 7500" transLimitDamping="1 1 1">
+					<schema position="1 0.3" rotation="0" invertX="true" />
+					<objectChange node="tensionBelts" 						movingPartUpdateActive="false" movingPartUpdateInactive="true" rotationActive="220 0 0" rotationInactive="0 0 0" visibilityActive="false" visibilityInactive="true" />
+				</attacherJoint>
+			</attacherJointConfiguration>
+        </attacherJointConfigurations>
+    </attacherJoints>
+    <lights>
+		<states>
+            <state lightTypes="0"/>
+            <state lightTypes="0 2"/>
+            <state lightTypes="0 1 2"/>
+        </states>
+		<sharedLight linkNode="frontLightLeft01" lightTypes="0" filename="lights/frontLight.xml" />
+		<sharedLight linkNode="frontLightLeft02" lightTypes="0" filename="lights/frontLight.xml" />
+		<sharedLight linkNode="frontLightLeft03" lightTypes="0" filename="lights/frontLight.xml" />
+		<sharedLight linkNode="frontLightLeft04" lightTypes="0" filename="lights/frontLight.xml" />
+		<sharedLight linkNode="rearLightLeft1" filename="$data/shared/assets/lights/lizard/rearLight22Red.xml"/>
+		<sharedLight linkNode="rearLightLeft2" filename="$data/shared/assets/lights/lizard/rearLight22Red.xml" />
+		<sharedLight linkNode="rearLightLeft3" filename="$data/shared/assets/lights/lizard/rearLight22Orange.xml" turnLightLeft="true"/>
+		<sharedLight linkNode="rearLightLeft4" filename="$data/shared/assets/lights/lizard/rearLight22White.xml" reverseLight="true"/>
+		<sharedLight linkNode="rearLightRight1" filename="$data/shared/assets/lights/lizard/rearLight22Red.xml"/>
+		<sharedLight linkNode="rearLightRight2" filename="$data/shared/assets/lights/lizard/rearLight22Red.xml" />
+		<sharedLight linkNode="rearLightRight3" filename="$data/shared/assets/lights/lizard/rearLight22Orange.xml" turnLightRight="true"/>
+		<sharedLight linkNode="rearLightRight4" filename="$data/shared/assets/lights/lizard/rearLight22White.xml" reverseLight="true"/>
+		<sharedLight linkNode="sideMarkerOrange01" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker07Orange.xml" />
+		<sharedLight linkNode="sideMarkerOrange02" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker07Orange.xml" />
+		<sharedLight linkNode="sideMarkerOrange03" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker07Orange.xml" />
+		<sharedLight linkNode="sideMarkerOrange04" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker07Orange.xml" />
+		<sharedLight linkNode="sideMarkerOrange05" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker07Orange.xml" />
+		<sharedLight linkNode="sideMarkerOrange06" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker07Orange.xml" />
+		<sharedLight linkNode="sideMarkerOrange07" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker07Orange.xml" />
+		<sharedLight linkNode="sideMarkerOrange08" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker07Orange.xml" />
+		<sharedLight linkNode="sideMarkerOrange09" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker07Orange.xml" />
+		<sharedLight linkNode="sideMarkerOrange10" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker07Orange.xml" />
+		<sharedLight linkNode="workingLightFrontLeft" lightTypes="2" filename="$data/shared/assets/lights/lizard/workingLight09.xml">
+            <rotationNode name="rotationNode1" node="0|0" rotation="-20 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workingLightFrontRight" lightTypes="2" filename="$data/shared/assets/lights/lizard/workingLight09.xml">
+            <rotationNode name="rotationNode1" node="0|0" rotation="-20 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workingLightBackLeft" lightTypes="1" filename="$data/shared/assets/lights/lizard/workingLight12.xml">
+            <rotationNode name="rotationNode1" node="0|0" rotation="-20 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workingLightBackRight" lightTypes="1" filename="$data/shared/assets/lights/lizard/workingLight12.xml">
+            <rotationNode name="rotationNode1" node="0|0" rotation="-10 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workingLightBoomLeft" lightTypes="2" filename="$data/shared/assets/lights/lizard/workingLight11.xml">
+            <rotationNode name="rotationNode1" node="0|0" rotation="0 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workingLightBoomRight" lightTypes="2" filename="$data/shared/assets/lights/lizard/workingLight11.xml">
+            <rotationNode name="rotationNode1" node="0|0" rotation="0 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workingLightStickLeft" lightTypes="2" filename="$data/shared/assets/lights/lizard/workingLight11.xml">
+            <rotationNode name="rotationNode1" node="0|0" rotation="0 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workingLightStickRight" lightTypes="2" filename="$data/shared/assets/lights/lizard/workingLight11.xml">
+            <rotationNode name="rotationNode1" node="0|0" rotation="0 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workingLightSideLeft" lightTypes="1" filename="$data/shared/assets/lights/lizard/workingLight11.xml">
+            <rotationNode name="rotationNode1" node="0|0" rotation="-20 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workingLightSideRight" lightTypes="1" filename="$data/shared/assets/lights/lizard/workingLight11.xml">
+            <rotationNode name="rotationNode1" node="0|0" rotation="-20 0 0" />
+        </sharedLight>
+		<beaconLights>
+            <beaconLight node="beaconLightLeft" filename="$data/shared/assets/beaconLights/lizard/beaconLight15.xml"/>
+            <beaconLight node="beaconLightRight" filename="$data/shared/assets/beaconLights/lizard/beaconLight15.xml"/>
+        </beaconLights>
+		<realLights>
+            <low>
+				<light node="frontLightLow"        		lightTypes="0" excludedLightTypes="2 3" />
+				<light node="frontLightLow1"        	lightTypes="0" excludedLightTypes="2 3" />
+				<light node="highBeamLow"           	lightTypes="3"/>
+				<light node="highBeamLow1"           	lightTypes="3"/>
+				<light node="workLightFrontLow"     	lightTypes="2"/>
+				<light node="workLightBackLow"     		lightTypes="1"/>
+				<light node="workLightBoomLow"    		lightTypes="2"/>
+				<light node="workLightStickLow"    		lightTypes="2"/>
+				<light node="workLightSideLow"    		lightTypes="1"/>
+            </low>
+            <high>
+				<light node="frontLightHigh" 			lightTypes="0" excludedLightTypes="2 3"/>
+				<light node="frontLightHigh1" 			lightTypes="0" excludedLightTypes="2 3"/>
+				<light node="highBeamHigh"          	lightTypes="3"/>
+				<light node="highBeamHigh1"          	lightTypes="3"/>
+				<light node="backLightsHigh"        	lightTypes="0"/>
+				<light node="workLightFrontHigh"    	lightTypes="2"/>
+				<light node="workLightBackHigh"    		lightTypes="1"/>
+                <light node="workLightBoomHigh"    		lightTypes="2"/>
+                <light node="workLightStickHigh"    	lightTypes="2"/>
+                <light node="workLightSideHigh"    		lightTypes="1"/>
+				<reverseLight node="reverseLightHigh" />
+				<interiorLight node="interiorScreenLight"/>
+				<turnLightLeft node="turnLightLeft" />
+				<turnLightRight node="turnLightRight" />
+            </high>
+        </realLights>
+		<dashboards>
+			<dashboard displayType="EMITTER" valueType="lightState" node="cabinDecalsLight" intensity="0.3" lightTypes="0" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="lightState" node="worklightFrontDecal" intensity="0.3" lightTypes="2" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="lightState" node="worklightBackDecal" intensity="0.3" lightTypes="1" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="beaconLight" node="beaconLightDecal" intensity="0.3" lightTypes="0" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="turnLightHazard" node="turnLightHazardDecal" intensity="0.3" lightTypes="0" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="lightState" node="highBeamLightDecal" intensity="0.3" lightTypes="3" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="lightState" node="needleRPM"                 lightTypes="0" intensity="0.3" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="lightState" node="needleTemperature"         lightTypes="0" intensity="0.3" groups="MOTOR_ACTIVE"/>
+            <dashboard displayType="EMITTER" valueType="lightState" node="needleFuel"                lightTypes="0" intensity="0.3" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="lightState" node="cabinDecalLight"           lightTypes="0" intensity="0.3" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="lightState" node="cameraDecals"                 lightTypes="0" intensity="0.7" groups="MOTOR_ACTIVE"/>
+        </dashboards>
+    </lights>
+    <powerConsumer ptoRpm="300" neededMinPtoPower="5" neededMaxPtoPower="40" useTurnOnState="false"/>
+	<connectionHoses>
+	<!-- hoses to main arm -->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|0"  length="3" diameter="0.05" minCenterPointAngle="30" straighteningFactor="5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|1|0" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|1"  length="3" diameter="0.05" minCenterPointAngle="30" straighteningFactor="5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|1|1" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|2"  length="3" diameter="0.05" minCenterPointAngle="30" straighteningFactor="5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|1|2" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|3"  length="3" diameter="0.05" minCenterPointAngle="30" straighteningFactor="5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|1|3" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|4"  length="3" diameter="0.05" minCenterPointAngle="30" straighteningFactor="5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|1|4" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|5"  length="3" diameter="0.05" minCenterPointAngle="30" straighteningFactor="5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|1|5" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|6"  length="3" diameter="0.05" minCenterPointAngle="30" straighteningFactor="5.7" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|1|6" straighteningFactor="2.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|7"  length="3" diameter="0.05" minCenterPointAngle="30" straighteningFactor="5.7" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|1|7" straighteningFactor="2.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|8"  length="3" diameter="0.05" minCenterPointAngle="30" straighteningFactor="5.7" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|1|8" straighteningFactor="2.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|9"  length="3" diameter="0.05" minCenterPointAngle="30" straighteningFactor="5.7" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|1|9" straighteningFactor="2.5"/>
+        </localHose>
+	<!-- hoses to main arm hydraulic 2-->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|10"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="4" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|5|1" straighteningFactor="3.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|11"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="4" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|5|2" straighteningFactor="3.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|12"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="4" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|5|3" straighteningFactor="3.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|13"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="4" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|5|4" straighteningFactor="3.5"/>
+        </localHose>
+	<!-- hoses to main arm hydraulic 1-->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|14"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2.1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|0|1" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|15"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2.1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|0|2" straighteningFactor="3"/>
+        </localHose>
+	<!-- hoses to secondArm hydraulic -->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|16"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2.1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|3|1" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|17"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|3|2" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|18"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2.1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|3|3" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|19"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|3|4" straighteningFactor="3"/>
+        </localHose>
+	<!-- hoses to secondArm -->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|20"  length="3" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|5|0" straighteningFactor="2.6"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|21"  length="3" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|5|1" straighteningFactor="2.6"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|22"  length="3" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|5|2" straighteningFactor="2.6"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|23"  length="3" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|5|3" straighteningFactor="2.6"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|24"  length="3" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2.2" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|5|4" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|1|25"  length="3" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2.2" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|5|5" straighteningFactor="3"/>
+        </localHose>
+	<!-- hoses to quickHitch hydraulic -->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|2|5|6"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|4|1" straighteningFactor="2.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|2|5|7"  length="2" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|4|2" straighteningFactor="2.5"/>
+        </localHose>
+		
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|2|5|8"  length="1" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|5|9" straighteningFactor="1.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|2|5|10"  length="1" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|5|11" straighteningFactor="1.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|2|5|12"  length="1" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|5|13" straighteningFactor="1.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|1|2|5|14"  length="1" diameter="0.045" minCenterPointAngle="30" straighteningFactor="2" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|1|2|5|15" straighteningFactor="1.5"/>
+        </localHose>
+	<!-- hoses to cab arm hydraulic 1 -->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|14|1"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|4|10" straighteningFactor="2"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|14|2"  length="2" diameter="0.04" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|4|11" straighteningFactor="2.5"/>
+        </localHose>
+	<!-- hoses to cab arm part 1 -->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|12"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|13|0" straighteningFactor="5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|13"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|13|1" straighteningFactor="5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|14"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|13|2" straighteningFactor="5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|15"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="5.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|13|3" straighteningFactor="4.7"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|16"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="5.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|13|4" straighteningFactor="4.7"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|4|17"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="5.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|13|5" straighteningFactor="4.7"/>
+        </localHose>
+	<!-- hoses to cab arm part 2 -->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|13|6"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="2.5" isTwoPointHose="false" centerPointTension="1.2" minDeltaY="0.01"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|2|0" straighteningFactor="1.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|13|7"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="2.5" isTwoPointHose="false" centerPointTension="1" minDeltaY="0.01"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|2|1" straighteningFactor="1.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|13|8"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="2.5" isTwoPointHose="false" centerPointTension="1" minDeltaY="0.01"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|2|2" straighteningFactor="1.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|13|9"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="3" isTwoPointHose="false" centerPointTension="0.6" minDeltaY="0.06"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|2|3" straighteningFactor="1.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|13|10"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="3" isTwoPointHose="false" centerPointTension="0.6" minDeltaY="0.06"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|2|4" straighteningFactor="1.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|13|11"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="3" isTwoPointHose="false" centerPointTension="0.6" minDeltaY="0.06"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|2|5" straighteningFactor="1.5"/>
+        </localHose>
+	<!-- hoses to cab  -->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|0|2|6"  length="0.5" diameter="0.04" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|0|0|7" straighteningFactor="1"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|0|2|7"  length="0.5" diameter="0.04" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|0|0|8" straighteningFactor="1"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|0|2|8"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="2.3" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|0|0|12" straighteningFactor="1"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|0|2|9"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="3" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|0|0|9" straighteningFactor="1"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|0|2|10"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="3" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|0|0|10" straighteningFactor="1"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|0|2|11"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="3" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|0|0|11" straighteningFactor="1"/>
+        </localHose>
+	<!-- hoses to cab arm hydraulic 2 -->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|0|0|1|1"  length="0.5" diameter="0.04" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|0|2" straighteningFactor="1"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|0|0|1|2"  length="1" diameter="0.04" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|0|0|3" straighteningFactor="3.5"/>
+        </localHose>
+	<!-- hoses to tracks -->
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|0"  length="0.5" diameter="0.043" minCenterPointAngle="30" straighteningFactor="1.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|1" straighteningFactor="1.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|2"  length="0.5" diameter="0.043" minCenterPointAngle="30" straighteningFactor="1.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|3" straighteningFactor="1.9"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|4"  length="0.5" diameter="0.043" minCenterPointAngle="30" straighteningFactor="1.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|5" straighteningFactor="2.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|6"  length="0.5" diameter="0.043" minCenterPointAngle="30" straighteningFactor="1.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|7" straighteningFactor="1.5"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|8"  length="0.5" diameter="0.043" minCenterPointAngle="30" straighteningFactor="1.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|9" straighteningFactor="1.9"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="0>0|4|10"  length="0.5" diameter="0.043" minCenterPointAngle="30" straighteningFactor="1.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="0>0|4|11" straighteningFactor="2.5"/>
+        </localHose>
+		
+		<target attacherJointIndices="1 2" node="connectionHose1" type="CABLE_BUNDLE" straighteningFactor="1.5">
+			<objectChange node="connectionHose1" visibilityActive="true" visibilityInactive="false"/>
+		</target>
+		<target attacherJointIndices="1 2" node="connectionHose2" type="CABLE_BUNDLE" straighteningFactor="1.5">
+			<objectChange node="connectionHose2" visibilityActive="true" visibilityInactive="false"/>
+		</target>
+		<target attacherJointIndices="1 2" node="connectionHose3" type="CABLE_BUNDLE" straighteningFactor="1.5">
+			<objectChange node="connectionHose3" visibilityActive="true" visibilityInactive="false"/>
+		</target>
+		<target attacherJointIndices="1 2" node="connectionHose4" type="CABLE_BUNDLE" straighteningFactor="1.5">
+			<objectChange node="connectionHose4" visibilityActive="true" visibilityInactive="false"/>
+		</target>
+	</connectionHoses>
+	<enterable isTabbable="true">
+        <enterReferenceNode node="0>0|10"/>
+        <exitPoint node="exitPoint"/>
+        <cameras>
+            <camera node="outdoorCamera1" rotatable="true" rotateNode="outdoorCameraTarget" limit="true" useWorldXZRotation="true" rotMinX="-1.4" rotMaxX="1" transMin="9" transMax="100" translation="0 0 16" rotation="-18 180 0">
+                <raycastNode node="cameraRaycastNode1"/>
+                <raycastNode node="cameraRaycastNode2"/>
+                <raycastNode node="cameraRaycastNode3"/>
+            </camera>
+            <camera node="indoorCamera1" rotatable="true" limit="true" rotMinX="-0.9" rotMaxX="0.9" transMin="0" transMax="0" useMirror="true" isInside="true" shadowFocusBox="shadowFocusBox" useWorldXZRotation="false"/>
+			<camera node="toolCamera" rotatable="false" useWorldXZRotation="false" useMirror="false" isInside="false" allowHeadTracking="true" />
+		</cameras>
+		<characterNode node="playerSkin" cameraMinDistance="0.5" spineRotation="-90 0 90">
+            <target ikChain="rightFoot" targetNode="playerRightFootTarget"/>
+            <target ikChain="leftFoot" targetNode="playerLeftFootTarget"/>
+            <target ikChain="rightArm" targetNode="playerRightHandTarget" poseId="narrowFingers"/>
+            <target ikChain="leftArm" targetNode="playerLeftHandTarget" poseId="narrowFingers"/>
+        </characterNode>
+		<characterTargetNodeModifier node="playerLeftFootTarget" transitionTime="0.1" >
+            <state node="playerLeftFootTargetGasLeft"   referenceNode="leftTrackPedalRot" directionReferenceNode="playerLeftFootTargetGasLeftRef" />
+        </characterTargetNodeModifier>
+        <characterTargetNodeModifier node="playerRightFootTarget" transitionTime="0.1" >
+            <state node="playerRightFootTargetGasRight"   referenceNode="rightTrackPedalRot" directionReferenceNode="playerRightFootTargetGasRightRef" />
+        </characterTargetNodeModifier>
+		<mirrors>
+            <mirror node="mirror01" prio="1"/>
+			<mirror node="rearCamera_display" cameraNode="rearCamera_camera" prio="2" cameraFovY="90" nightReflectionScale="2"/>
+        </mirrors>
+    </enterable>
+	<motorized>
+        <consumerConfigurations>
+            <consumerConfiguration>
+                <consumer fillType="diesel" fillUnitIndex="1" usage="110"/> <!-- usage is per hour at max load and max rpm -->
+				<consumer fillUnitIndex="2" usage="3.0" fillType="def" />     <!-- usage is per hour at max load and max rpm -->
+            </consumerConfiguration>
+        </consumerConfigurations>
+        <differentialConfigurations>
+            <differentialConfiguration>
+                <differentials>
+                    <differential torqueRatio="0.5" maxSpeedRatio="2.7" wheelIndex1="1" wheelIndex2="7" />
+                    <differential torqueRatio="0.5" maxSpeedRatio="2.9" wheelIndex1="2" wheelIndex2="8" />
+                    <differential torqueRatio="0.5" maxSpeedRatio="2.9" wheelIndex1="3" wheelIndex2="9" />
+                    <differential torqueRatio="0.5" maxSpeedRatio="2.9" wheelIndex1="4" wheelIndex2="10" />
+                    <differential torqueRatio="0.5" maxSpeedRatio="2.9" wheelIndex1="5" wheelIndex2="11" />
+                    <differential torqueRatio="0.5" maxSpeedRatio="2.7" wheelIndex1="6" wheelIndex2="12" />
+                    <differential torqueRatio="0.5" maxSpeedRatio="1.3" differentialIndex1="1" differentialIndex2="2" /> <!-- left -->
+                    <differential torqueRatio="0.5" maxSpeedRatio="1.3" differentialIndex1="3" differentialIndex2="4" /> <!-- right -->
+                    <differential torqueRatio="0.5" maxSpeedRatio="1.3" differentialIndex1="5" differentialIndex2="6" /> <!-- left-right -->
+                    <differential torqueRatio="0.5" maxSpeedRatio="1.3" differentialIndex1="7" differentialIndex2="8" /> <!-- left-right -->
+                    <differential torqueRatio="0.5" maxSpeedRatio="1.3" differentialIndex1="9" differentialIndex2="10" /> <!-- left-right -->
+                </differentials>
+            </differentialConfiguration>
+        </differentialConfigurations>
+		<brakeForce force="40" maxForce="90" maxForceMass="372811"/>
+        <motorConfigurations>
+            <motorConfiguration hp="640" price="0" consumerConfigurationIndex="1">
+                <motor torqueScale="2.7" minRpm="850" maxRpm="2200" maxForwardSpeed="8" maxBackwardSpeed="8" brakeForce="40" lowBrakeForceScale="0.1" dampingRateScale="1.3" accelerationLimit="0.6">
+                    <torque normRpm="0.45" torque="0.90"/>
+                    <torque normRpm="0.50" torque="0.97"/>
+                    <torque normRpm="0.59" torque="1.00"/>
+                    <torque normRpm="0.72" torque="1.00"/>
+                    <torque normRpm="0.86" torque="0.88"/>
+                    <torque normRpm="1.00" torque="0.72"/>
+                </motor>
+                <transmission minForwardGearRatio="68" maxForwardGearRatio="320" minBackwardGearRatio="68" maxBackwardGearRatio="320" name="$l10n_info_transmission_cvt"/>
+            </motorConfiguration>
+        </motorConfigurations>
+        <exhaustEffects>
+            <exhaustEffect node="exhaustParticle" filename="$data/effects/exhaust/exhaust.i3d" minRpmColor="0.9 0.9 0.9 0.1" maxRpmColor="0.9 0.9 0.9 0.4" minRpmScale="0.05" maxRpmScale="0.5"/>
+        </exhaustEffects>
+        <motorStartDuration>3500</motorStartDuration>
+		<dashboards>
+			<dashboard displayType="ROT"  valueType="motorTemperature" node="needleTemperature" minRot="0" maxRot="190" rotAxis="3" doInterpolation="true" interpolationSpeed="0.3" groups="MOTOR_ACTIVE"/>
+            <dashboard displayType="ROT"  valueType="rpm"              node="needleRPM" minRot="0" maxRot="160" rotAxis="3" doInterpolation="true" interpolationSpeed="1.5" groups="MOTOR_ACTIVE"/>
+            <dashboard displayType="TEXT" valueType="rpm"              node="numbersRPM" extColor="JCB_YELLOW1" textSize="0.007" textMask="0000" font="DIGIT" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="TEXT" valueType="speed"            node="numbersSpeed" extColor="JCB_YELLOW1" textSize="0.01" textMask="0000" font="DIGIT" groups="MOTOR_ACTIVE"/>
+            <dashboard displayType="TEXT" valueType="gear"             node="numbersGear" textMask="00" textSize="0.009" font="DIGIT" groups="MOTOR_ACTIVE"/>
+        </dashboards>
+    </motorized>
+    <drivable>
+		<idleTurning allowed="true" updateSteeringWheel="false" direction="1" maxSpeed="2" lockDirection="false">
+            <wheel node="wheelLeft01" steeringAngle="-45"/>
+            <wheel node="wheelLeft02" steeringAngle="-30"/>
+            <wheel node="wheelLeft03" steeringAngle="-15"/>
+            <wheel node="wheelLeft04" steeringAngle="15"/>
+            <wheel node="wheelLeft05" steeringAngle="30"/>
+            <wheel node="wheelLeft06" steeringAngle="45"/>
+            <wheel node="wheelRight01" steeringAngle="45" inverted="true"/>
+            <wheel node="wheelRight02" steeringAngle="30" inverted="true"/>
+            <wheel node="wheelRight03" steeringAngle="15" inverted="true"/>
+            <wheel node="wheelRight04" steeringAngle="-15" inverted="true"/>
+            <wheel node="wheelRight05" steeringAngle="-35" inverted="true"/>
+            <wheel node="wheelRight06" steeringAngle="-45" inverted="true"/>
+        </idleTurning>
+		<dashboards>
+            <dashboard displayType="ROT"  valueType="combinedPedalLeft"  node="leftTrackPedalRot"  minRot="-10 0 0" maxRot="10 0 0" doInterpolation="true" interpolationSpeed="0.002"/>
+            <dashboard displayType="ROT"  valueType="combinedPedalRight" node="rightTrackPedalRot" minRot="-10 0 0" maxRot="10 0 0" doInterpolation="true" interpolationSpeed="0.002"/>
+			<dashboard displayType="ROT" valueType="combinedPedalRight" node="0>0|3|0|0|0|0|1" minRot="-15 0 0" maxRot="15 0 0" doInterpolation="true" interpolationSpeed="0.002" groups="MOTOR_ACTIVE" sCritical="true"/>
+			<dashboard displayType="ROT" valueType="combinedPedalRight" node="0>0|3|0|0|0|0|2" minRot="15 0 0" maxRot="-15 0 0" doInterpolation="true" interpolationSpeed="0.002" groups="MOTOR_ACTIVE" sCritical="true"/>
+			<dashboard displayType="ROT" valueType="combinedPedalLeft" node="0>0|3|0|0|0|0|3" minRot="-15 0 0" maxRot="15 0 0" 	doInterpolation="true" interpolationSpeed="0.002" groups="MOTOR_ACTIVE" sCritical="true"/>
+			<dashboard displayType="ROT" valueType="combinedPedalLeft" node="0>0|3|0|0|0|0|4" minRot="15 0 0" maxRot="-15 0 0" 	doInterpolation="true" interpolationSpeed="0.002" groups="MOTOR_ACTIVE" sCritical="true"/>
+        </dashboards>
+    </drivable>
+	<animations>
+		<animation name="wiperFrontAnimation">
+            <part node="wiperArm01" startTime="0" endTime="1" startRot="0 0 -20" endRot="0 0 -45" />
+            <part node="wiperArm01" startTime="1" endTime="2" startRot="0 0 -45" endRot="0 0 -70" />
+            <part node="wiperArm02" startTime="0" endTime="1" startRot="0 0 -20" endRot="0 0 -45" />
+            <part node="wiperArm02" startTime="1" endTime="2" startRot="0 0 -45" endRot="0 0 -70" />
+            <part node="wiper"      startTime="0" endTime="1" startRot="-5 0 20" endRot="-5 0 45" />
+            <part node="wiper"      startTime="1" endTime="2" startRot="-5 0 45" endRot="-5 0 70" />
+            <sound template="wiper1" startTime="0" endTime="2" direction="1"   volumeScale="0.8" pitchScale="0.7" fadeOut="0.1" linkNode="wiper"/>
+            <sound template="wiper2" startTime="0" endTime="2" direction="-1"  volumeScale="0.8" pitchScale="0.7" fadeOut="0.1" linkNode="wiper"/>
+        </animation>
+		<animation name="wiperTopAnimation">
+            <part node="wiperTop" startTime="0" endTime="2" startRot="0 0 23" endRot="0 0 -23" />
+            <sound template="wiper1" startTime="0" endTime="2" direction="1"  volumeScale="0.8" pitchScale="0.9" fadeOut="0.1" linkNode="wiperTop"/>
+            <sound template="wiper2" startTime="0" endTime="2" direction="-1" volumeScale="0.8" pitchScale="0.9" fadeOut="0.1" linkNode="wiperTop"/>
+        </animation>
+		<animation name="stabilizerColAnim">
+            <part node="stabilizerCol1" startTime="0.0" endTime="1.0" startTrans="0 0 0" endTrans="0 0.1 -0.3"/>
+        </animation>
+		<animation name="stabilizerColAnim2">
+            <part node="stabilizerCol2" startTime="0.0" endTime="1.0" startTrans="0 0 0" endTrans="0 0.1 0.3"/>
+        </animation>
+		<animation name="stabilizerColAnim3">
+            <part node="stabilizerCol3" startTime="0.0" endTime="1.0" startTrans="0 0 0" endTrans="0 0.1 -0.3"/>
+        </animation>
+		<animation name="stabilizerColAnim4">
+            <part node="stabilizerCol4" startTime="0.0" endTime="1.0" startTrans="0 0 0" endTrans="0 0.1 0.3"/>
+        </animation>
+		<animation name="weightUpdate">
+			<part componentIndex="3" 	startTime="0" 	endTime="1" 	startMass="1000" endMass="250000"/>
+			<!-- <part node="wheels" 		startTime="0" 	endTime="0.3" 	startTrans="0 -0.03 0" endTrans="0 -0.045 0"/> -->
+			<!-- <part node="wheels" 		startTime="0.3" 	endTime="1" 	startTrans="0 -0.045 0" endTrans="0 -0.05 0"/> -->
+			<part node="wheels" 		startTime="0.3" 	endTime="1" 	startTrans="0 0.01 0" endTrans="0 0 0"/>
+        </animation>
+		<animation name="weightUpdate2">
+			<!-- <part node="0>0|3|0|0|0|0" 	startTime="0" 	endTime="1" 	startTrans="0 0.3 0" endTrans="0 -0.03 0"/> -->
+			<part node="0>0|3|0|0|0|0" 	startTime="0" 	endTime="1" 	startTrans="0 0.3 0" endTrans="0 -0.02 0"/>
+        </animation>
+		<animation name="je1" startAnimTime="0.5">
+			<part componentIndex="3" 	startTime="0" 	endTime="1" 	startCenterOfMass="0 -6 -8" endCenterOfMass="0 -6 8"/>
+			<!-- <part node="0>0|3|0|0|0|0|0|0|0" 	startTime="0" 	endTime="1" 	startTrans="0 -0.35 0" endTrans="0 0.6 0"/> -->
+        </animation>
+		<!-- <animation name="je2" startAnimTime="0.5"> -->
+			<!-- <part node="0>0|3|0|0|0|0|0|0|1" 	startTime="0" 	endTime="1" 	startTrans="0 0.6 0" endTrans="0 -0.4 0"/> -->
+        <!-- </animation> -->
+		<animation name="autoTiltToglle">
+            <part node="1>0|12" 	startTime="0" endTime="0.1" startRot="0 0 0" endRot="45 0 0" />
+        </animation>
+	</animations>
+	<wipers>
+        <wiper animName="wiperFrontAnimation" >
+            <state animSpeed="2" animPause="2.0" />
+            <state animSpeed="2" animPause="0.0" />
+            <state animSpeed="2.7" animPause="0.0" />
+        </wiper>
+        <wiper animName="wiperTopAnimation" >
+            <state animSpeed="2.5" animPause="2.0" />
+            <state animSpeed="2.5" animPause="0" />
+        </wiper>
+    </wipers>
+    <foldable>
+		<foldingConfigurations>
+			<foldingConfiguration>
+				<foldingParts posDirectionText="$l10n_deactivateFastCouplerAutoTilt" negDirectionText="$l10n_activateFastCouplerAutoTilt" foldInputButton="IMPLEMENT_EXTRA3">
+					<foldingPart animationName="autoTiltToglle" speedScale="1"/>
+				</foldingParts>
+			</foldingConfiguration>
+		</foldingConfigurations>
+    </foldable>
+	<cylindered loadMovingToolStatesAfterFolding="true" loadMovingToolStatesFoldTime="1">
+		<cylinderedConfigurations title="$l10n_configurationEasyArm" isYesNoOption="true">
+            <cylinderedConfiguration name="$l10n_configuration_valueNo" isDefault="true"/>
+            <cylinderedConfiguration name="$l10n_configuration_valueYes">
+				<movingTools powerConsumingActiveTimeOffset="1">
+					<easyArmControl node="scTargetNodeY" targetNodeZ="scTargetNodeZ" rootNode="scRootNode" refNode="scTargetRefNode">
+						<targetMovement speed="3" acceleration="10"/>
+						<xRotationNodes>
+							<xRotationNode1 node="mainArmPhy"/>
+							<xRotationNode2 node="secondArmPhy"/>
+						</xRotationNodes>
+					</easyArmControl>
+					<movingTool node="scTargetNodeZ" isEasyControlTarget="true" isConsumingPower="true">
+						<controls axis="AXIS_CRANE_ARM2" invertAxis="true" mouseSpeedFactor="0.5" iconName="CRANE_EC_TRANSLATE_Z" />
+					</movingTool>
+					<movingTool node="scTargetNodeY" isEasyControlTarget="true" isConsumingPower="true">
+						<controls axis="AXIS_CRANE_ARM3" invertAxis="false" mouseSpeedFactor="0.5" iconName="CRANE_EC_TRANSLATE_Y" />
+					</movingTool>
+				</movingTools>
+            </cylinderedConfiguration>
+		</cylinderedConfigurations>
+		<movingTools powerConsumingActiveTimeOffset="1">
+			<controlGroups>
+                <controlGroup name="$l10n_controlGroup_crane" />
+                <controlGroup name="$l10n_controlGroup_cab"/>
+            </controlGroups>
+			<movingTool node="componentJointBody" isConsumingPower="true">
+                <controls axis="AXIS_CRANE_ARM" invertAxis="true" mouseSpeedFactor="0.5" iconName="CRANE_ARM1_ROTATE_Y" />
+                <rotation rotSpeed="30" rotAcceleration="30" rotationAxis="2" />
+				<componentJoint index="1" anchorActor="0" />
+				<attacherJoint jointIndices="1 2 3" ignoreWarning="true"/>
+				<dependentPart node="quickHitchPhysicsRot" />
+				<dependentPart node="quickHitchRot" />
+				<dependentPart node="quickHitchColRot" />
+				<dependentPart node="attacherJointDangleRot" />
+				<dependentMovingTool node="componentJointWeight" speedScale="1" />
+            </movingTool>
+            <movingTool node="mainArmPhy" delayedNode="mainArm" playSound="true" isConsumingPower="true">
+                <controls axis="AXIS_CRANE_ARM2" invertAxis="true" mouseSpeedFactor="0.6" iconName="CRANE_ARM1_ROTATE_X" />
+                <rotation rotSpeed="15" rotAcceleration="22" rotMin="-90" rotMax="5" startRot="0" rotationAxis="1"/>
+				<dependentMovingTool node="quickHitchPhysics" inRotLimits="-30 -140" axRotLimits="150 6"/>
+				<attacherJoint jointIndices="1 2 3" ignoreWarning="true"/>
+				<dependentPart node="quickHitchPhysicsRot" />
+				<dependentPart node="quickHitchColRot" />
+				<dependentPart node="attacherJointDangleRot" />
+				<dependentPart node="tensionBelts" />
+            </movingTool>
+			<movingTool node="secondArmPhy" delayedNode="secondArm" playSound="true" isConsumingPower="true">
+                <controls axis="AXIS_CRANE_ARM3" invertAxis="true" mouseSpeedFactor="0.6" iconName="CRANE_ARM2_ROTATE_X" />
+                <rotation rotSpeed="22" rotAcceleration="35" rotMax="156" rotMin="15" startRot="156"/>
+				<attacherJoint jointIndices="1 2 3" ignoreWarning="true"/>
+				<dependentPart node="quickHitchPhysicsRot" />
+				<dependentPart node="quickHitchColRot" />
+				<dependentPart node="attacherJointDangleRot" />
+				<dependentPart node="tensionBelts" />
+				<dependentAnimation name="weightUpdate" minValue="140" maxValue="55" rotationAxis="1" invert="false"/>
+				<dependentAnimation name="weightUpdate2" minValue="140" maxValue="135" rotationAxis="1" invert="false"/>
+				<!-- <dependentAnimation name="weightUpdate2" minValue="110" maxValue="105" rotationAxis="1" invert="false"/> -->
+            </movingTool>
+			<movingTool node="quickHitchPhysics" delayedNode="quickHitch" playSound="true" isConsumingPower="true">
+                <controls axis="AXIS_CRANE_ARM4" invertAxis="true" mouseSpeedFactor="0.6" iconName="CRANE_ARM2_ROTATE_X" />
+                <rotation rotSpeed="40" rotAcceleration="100" rotMax="60" rotMin="-132" startRot="0" />
+				<attacherJoint jointIndices="1 3" ignoreWarning="true"/>
+				<dependentPart node="quickHitchColRot" />
+				<dependentPart node="tensionBelts" />
+            </movingTool>
+			<movingTool node="mainArm">
+				<dependentPart node="mainArmHydraulic1"/>
+				<dependentPart node="mainArmHydraulic2"/>
+				<dependentPart node="quickHitchPart2"/>
+				<dependentPart node="quickHitchHydraulic"/>
+				<dependentPart node="quickHitchRot" />
+            </movingTool>
+			<movingTool node="secondArm">
+				<dependentPart node="secondArmHydraulic"/>
+				<dependentPart node="quickHitchPart2"/>
+				<dependentPart node="quickHitchHydraulic"/>
+				<dependentPart node="quickHitchRot" />
+            </movingTool>
+			<movingTool node="quickHitch">
+				<dependentPart node="quickHitchPart2"/>
+				<dependentPart node="quickHitchHydraulic"/>
+            </movingTool>
+			<movingTool node="0>0|3|0|0|0|0|1">
+				<dependentAnimation name="stabilizerColAnim" minValue="0" maxValue="15" rotationAxis="1"/>
+            </movingTool>
+			<movingTool node="0>0|3|0|0|0|0|2">
+				<dependentAnimation name="stabilizerColAnim2" minValue="0" maxValue="15" rotationAxis="1"/>
+            </movingTool>
+			<movingTool node="0>0|3|0|0|0|0|3">
+				<dependentAnimation name="stabilizerColAnim3" minValue="0" maxValue="15" rotationAxis="1"/>
+            </movingTool>
+			<movingTool node="0>0|3|0|0|0|0|4">
+				<dependentAnimation name="stabilizerColAnim4" minValue="0" maxValue="15" rotationAxis="1"/>
+            </movingTool>
+			<movingTool node="cabArm1" playSound="true" isConsumingPower="true">
+                <controls groupIndex="2" axis="AXIS_CRANE_ARM2" invertAxis="true" mouseSpeedFactor="0.8" iconName="CRANE_ARM2_ROTATE_X" />
+                <rotation rotSpeed="20" rotAcceleration="50" rotMax="105" rotMin="0" startRot="0" />
+				<dependentMovingTool node="cabArmPart" speedScale="-1"/>
+				<dependentPart node="cabArm1Part"/>
+				<dependentPart node="cabArm1Hydraulic"/>
+            </movingTool>
+			<movingTool node="cabArmPart" playSound="true" isConsumingPower="true">
+                <rotation rotSpeed="20" rotAcceleration="50" rotMax="0" rotMin="-105" startRot="0" />
+            </movingTool>
+			<movingTool node="cabArm2" playSound="true" isConsumingPower="true">
+                <controls groupIndex="2" axis="AXIS_CRANE_ARM3" invertAxis="true" mouseSpeedFactor="0.8" iconName="CRANE_ARM2_ROTATE_X" />
+                <rotation rotSpeed="22" rotAcceleration="50" rotMax="0" rotMin="-115" startRot="0" />
+				<dependentMovingTool node="cabRotation" speedScale="-1"/>
+				<dependentPart node="cabArm2Part"/>
+				<dependentPart node="cabArm2Hydraulic"/>
+            </movingTool>
+			<movingTool node="cabRotation" playSound="true" isConsumingPower="true">
+                <rotation rotSpeed="22" rotAcceleration="50" rotMax="115" rotMin="0" startRot="0" />
+            </movingTool>
+			<movingTool node="1>1" playSound="true" isConsumingPower="false">
+                <controls groupIndex="1" axis="AXIS_LOOK_LEFTRIGHT_PLAYER" invertAxis="true" mouseSpeedFactor="0.8" iconName="CRANE_ARM2_ROTATE_X" />
+                <rotation rotSpeed="50" rotMax="5" rotMin="-5" startRot="0" />
+            </movingTool>
+			<movingTool node="wheels" playSound="true" isConsumingPower="false" wheelIndices="1 2 3 4 5 6 7 8 9 10 11 12">
+            </movingTool>
+			<movingTool node="componentJointWeight" playSound="true" isConsumingPower="true">
+                <rotation rotSpeed="30" rotAcceleration="30" rotationAxis="2" />
+				<componentJoint index="2" anchorActor="0" />
+            </movingTool>
+        </movingTools>
+		<movingParts>
+			<movingPart node="mainArmHydraulic1" referencePoint="mainArmHydraulic1Ref" referenceFrame="mainArmHydraulic1Ref" imitedAxis="3" sActiveDirty="true" axUpdateDistance="300">
+				<translatingPart node="mainArmHydraulic1Punch"/>
+			</movingPart>
+			<movingPart node="mainArmHydraulic2" referencePoint="mainArmHydraulic2Ref" referenceFrame="mainArmHydraulic2Ref" imitedAxis="3" sActiveDirty="true" axUpdateDistance="300">
+				<translatingPart node="mainArmHydraulic2Punch"/>
+			</movingPart>
+			<movingPart node="secondArmHydraulic" referencePoint="secondArmHydraulicRef" referenceFrame="secondArmHydraulicRef" imitedAxis="3" sActiveDirty="true" axUpdateDistance="300">
+				<translatingPart node="secondArmHydraulicPunch"/>
+			</movingPart>
+			<movingPart node="quickHitchPart2" referencePoint="quickHitchPartRef" localReferencePoint="quickHitchPart1" referenceFrame="quickHitchPart2RefFrame" limitedAxis="1" isActiveDirty="true" maxUpdateDistance="300">
+                <dependentPart node="quickHitchPart1" />
+			</movingPart>
+			<movingPart node="quickHitchPart1" referencePoint="quickHitchPartRef" referenceFrame="quickHitchPartRef"/>
+			<movingPart node="quickHitchPhysicsRot" referenceFrame="componentJointBody" limitedAxis="1" foldMinLimit="0.1" foldMaxLimit="1">
+				<attacherJoint jointIndices="1 2 3" ignoreWarning="true"/>
+				<dependentMovingTool node="quickHitchPhysics" axis="1">
+					<rotationBasedLimits>
+						<limit rotation="-180" rotMin="45" rotMax="245"/>
+						<limit rotation="0" rotMin="-135" rotMax="60"/>
+						<limit rotation="180" rotMin="-300" rotMax="-120"/>
+					</rotationBasedLimits>
+				</dependentMovingTool>
+			</movingPart>
+			<movingPart node="quickHitchRot" referenceFrame="componentJointBody" limitedAxis="1" foldMinLimit="0.1" foldMaxLimit="1">
+				<dependentPart node="quickHitchPart1"/>
+			</movingPart>
+			<movingPart node="attacherJointDangleRot" referenceFrame="componentJointBody">
+				<!-- <attacherJoint jointIndices="1 2 3" ignoreWarning="true"/> -->
+			</movingPart>
+			<movingPart node="quickHitchHydraulic" referencePoint="quickHitchHydraulicRef" referenceFrame="quickHitchHydraulicRef" imitedAxis="3" isActiveDirty="true" maxUpdateDistance="300">
+                <translatingPart node="quickHitchHydraulicPunch"/>
+            </movingPart>
+			<movingPart node="quickHitchColRot" referencePoint="quickHitchColRotRef" referenceFrame="quickHitchColRotRef"/>
+			<movingPart node="tensionBelts" referenceFrame="tensionBeltsRef" limitedAxis="1" alignToWorldY="true"/>
+			<movingPart node="toolCameraRot" referencePoint="toolCameraRef" referenceFrame="1>0|1|7" invertZ="true" isActiveDirty="true" maxUpdateDistance="300" limitedAxis="1" minRot="-120" maxRot="90"/>
+			<movingPart node="cabArm1Part" referencePoint="cabArm1PartRef" referenceFrame="cabArm1PartRef" limitedAxis="1" sActiveDirty="true" axUpdateDistance="300"/>
+			<movingPart node="cabArm2Part" referencePoint="cabArm2PartRef" referenceFrame="cabArm2PartRef" limitedAxis="1" sActiveDirty="true" axUpdateDistance="300"/>
+			<movingPart node="cabArm1Hydraulic" referencePoint="cabArm1HydraulicRef" referenceFrame="cabArm1HydraulicRef">
+				<translatingPart node="cabArm1HydraulicPunch"/>
+			</movingPart>
+			<movingPart node="cabArm2Hydraulic" referencePoint="cabArm2HydraulicRef" referenceFrame="cabArm2HydraulicRef">
+				<translatingPart node="cabArm2HydraulicPunch"/>
+			</movingPart>
+			<movingPart node="0>0|5|0" referenceFrame="0>0|5|1" limitedAxis="1" alignToWorldY="true" minRot="-91" maxRot="-90" isActiveDirty="true" maxUpdateDistance="-" requiredAnimation="weightUpdate" requiredAnimationMinTime="0.01" requiredAnimationMaxTime="1" smoothedDirectionScale="true" smoothedDirectionTime="1" directionThreshold="0.5" directionThresholdActive="0.5">
+				<dependentAnimation name="je1" minValue="-92" maxValue="-88" rotationAxis="1" invert="false"/>
+			</movingPart>
+			<!-- <movingPart node="0>0|5|2" referenceFrame="0>0|5|3" limitedAxis="1" alignToWorldY="true" minRot="-90" maxRot="-89" isActiveDirty="true" maxUpdateDistance="-" requiredAnimation="weightUpdate" requiredAnimationMinTime="0.01" requiredAnimationMaxTime="1" smoothedDirectionScale="true" smoothedDirectionTime="1" directionThreshold="0.5" directionThresholdActive="0.5"> -->
+				<!-- <dependentAnimation name="je2" minValue="-92" maxValue="-88" rotationAxis="1" invert="false"/> -->
+			<!-- </movingPart> -->
+        </movingParts>
+		<sounds>
+			<actionSound template="hydraulicClose03"   	pitchScale="0.7" volumeScale="5" 		linkNode="componentJointBody" 	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     		nodes="componentJointBody"     fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"           pitchScale="0.7" volumeScale="1.5" 		linkNode="componentJointBody" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" 		nodes="componentJointBody" />
+            <actionSound template="cylinderPunch"       pitchScale="1"   volumeScale="1" 		linkNode="componentJointBody" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" 		nodes="componentJointBody" />
+			
+			<actionSound template="hydraulicOpen04"    	pitchScale="1.1" volumeScale="3" 		linkNode="mainArmPhy" 	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     		nodes="mainArmPhy"     fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"           pitchScale="0.7" volumeScale="3" 		linkNode="mainArmPhy" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" 		nodes="mainArmPhy" />
+            <actionSound template="cylinderPunch"       pitchScale="1"   volumeScale="1" 		linkNode="mainArmPhy" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" 		nodes="mainArmPhy" />
+						
+			<actionSound template="hydraulicOpen04"    	pitchScale="1.2" volumeScale="2.5" 		linkNode="cabArm1" 	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="cabArm1"     fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"           pitchScale="0.7" volumeScale="1" 		linkNode="cabArm1" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="cabArm1" />
+            <actionSound template="cylinderPunch"       pitchScale="1"   volumeScale="1" 		linkNode="cabArm1" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="cabArm1" />
+						
+			<actionSound template="hydraulicOpen04"    	pitchScale="1.2" volumeScale="2.5" 		linkNode="cabArm2" 	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="cabArm2"     fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"           pitchScale="0.7" volumeScale="1" 		linkNode="cabArm2" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="cabArm2" />
+            <actionSound template="cylinderPunch"       pitchScale="1"   volumeScale="1" 		linkNode="cabArm2" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="cabArm2" />
+			
+			<actionSound template="hydraulicOpen04"    	pitchScale="1.2" volumeScale="3" 		linkNode="secondArmPhy" 	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="secondArmPhy"     fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"           pitchScale="0.7" volumeScale="3" 		linkNode="secondArmPhy" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="secondArmPhy" />
+            <actionSound template="cylinderPunch"       pitchScale="1"   volumeScale="1" 		linkNode="secondArmPhy" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="secondArmPhy" />
+			
+			<actionSound template="hydraulicOpen04"    	pitchScale="1.2" volumeScale="3" 		linkNode="quickHitchPhysics" 	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="quickHitchPhysics"     fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"           pitchScale="0.7" volumeScale="3" 		linkNode="quickHitchPhysics" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="quickHitchPhysics" />
+            <actionSound template="cylinderPunch"       pitchScale="1"   volumeScale="1" 		linkNode="quickHitchPhysics" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="quickHitchPhysics" />
+		</sounds>
+		<dashboards>
+			<dashboard displayType="ROT" valueType="movingTool" node="joystickLeft" rotAxis="1" minRot="15" maxRot="-15" axis="AXIS_CRANE_ARM3" doInterpolation="true" interpolationSpeed="0.002" groups="MOTOR_ACTIVE"/>
+            <dashboard displayType="ROT" valueType="movingTool" node="joystickLeft" rotAxis="3" minRot="15" maxRot="-15" axis="AXIS_CRANE_ARM"  doInterpolation="true" interpolationSpeed="0.002" groups="MOTOR_ACTIVE"/>
+			<dashboard displayType="ROT" valueType="movingTool" node="joystickRight" rotAxis="1" minRot="-15" maxRot="15" axis="AXIS_CRANE_ARM2" doInterpolation="true" interpolationSpeed="0.002" groups="MOTOR_ACTIVE"/>
+            <dashboard displayType="ROT" valueType="movingTool" node="joystickRight" rotAxis="3" minRot="-15" maxRot="15" axis="AXIS_CRANE_ARM4"  doInterpolation="true" interpolationSpeed="0.002" groups="MOTOR_ACTIVE"/>
+        </dashboards>
+    </cylindered>
+	<tensionBelts>
+        <tensionBeltsConfigurations>
+            <tensionBeltsConfiguration>
+                <tensionBelts linkNode="tensionBelts" jointNode="beltActivationTrigger" useHooks="false" allowFoldingWhileFasten="true" width="0.05" maxEdgeLength="0.1" geometryBias="0.01" ratchetPosition="0.2" defaultOffset="-0.6" defaultOffsetSide="0.1" defaultHeight="2" interactionRadius="1.5" totalInteractionRadius="6.5"  >
+					<tensionBelt startNode="beltStart" endNode="beltEnd" offsetLeft="0">
+					</tensionBelt>
+					<sounds>
+                        <addBelt template="beltOpen" />
+                        <removeBelt template="beltClose" />
+                    </sounds>
+                </tensionBelts>
+            </tensionBeltsConfiguration>
+        </tensionBeltsConfigurations>
+    </tensionBelts>
+    <fillUnit>
+        <fillUnitConfigurations>
+            <fillUnitConfiguration price="0">
+                <fillUnits>
+                    <fillUnit unitTextOverride="$l10n_unit_literShort" showOnHud="false" showInShop="false" fillTypes="diesel" capacity="1350">
+						<exactFillRootNode node="exactFillRootNodeFuel" />
+						<dashboard displayType="ROT" valueType="fillLevel" node="needleFuel" minRot="0" maxRot="200" rotAxis="3" doInterpolation="true" interpolationSpeed="0.3" groups="MOTOR_ACTIVE"/>
+                    </fillUnit>
+                    <fillUnit unitTextOverride="$l10n_unit_literShort" showOnHud="false" showInShop="false" showOnInfoHud="false" fillTypes="def" capacity="42">
+                    </fillUnit>
+                    <fillUnit unitTextOverride="$l10n_unit_literShort" showOnHud="false" showInShop="false" showOnInfoHud="false" fillTypes="air" capacity="3000">
+                    </fillUnit>
+                </fillUnits>
+            </fillUnitConfiguration>
+        </fillUnitConfigurations>
+    </fillUnit>
+	<dashboard>
+        <groups>
+            <group name="MOTOR_STARTING" isMotorStarting="true"/>
+            <group name="MOTOR_ACTIVE" isMotorStarting="true" isMotorRunning="true"/>
+			<group name="WORKING"    isMotorRunning="true"/>
+        </groups>
+		<default>
+            <dashboard displayType="EMITTER" node="displayInterior" idleValue="-1" intensity="0.2" groups="MOTOR_ACTIVE" />
+            <dashboard displayType="EMITTER" node="cabinDecalLight" idleValue="0" intensity="0.2" groups="MOTOR_ACTIVE" />
+            <dashboard displayType="EMITTER" node="needleFuel" idleValue="0" intensity="0.2" groups="MOTOR_ACTIVE" />
+            <dashboard displayType="EMITTER" node="needleTemperature" idleValue="0" intensity="0.2" groups="MOTOR_ACTIVE" />
+            <dashboard displayType="EMITTER" node="needleRPM" idleValue="0" intensity="0.2" groups="MOTOR_ACTIVE" />
+			
+			<dashboard displayType="VISIBILITY" node="preloadScreen" groups="MOTOR_STARTING" />
+			<dashboard displayType="VISIBILITY" node="cameraDisplayRoot" groups="WORKING" />
+        </default>
+    </dashboard>
+    <ai>
+        <agent width="8" length="20" height="12.5" lengthOffset="5"/>
+        <collisionTrigger useSize="true"/>
+    </ai>
+    <foliageBending>
+        <bendingNode minX="-2.4" maxX="2.4" minZ="-3.3" maxZ="1" yOffset="5.3" node="0>"/>
+        <bendingNode minX="2.45" maxX="3.45" minZ="-4.15" maxZ="4.15" yOffset="0.5"/>
+        <bendingNode minX="-3.45" maxX="-2.45" minZ="-4.15" maxZ="4.15" yOffset="0.5"/>
+		<bendingNode minX="-2.9" maxX="2.9" minZ="-4.65" maxZ="1.35" yOffset="0.35" node="1>"/>
+		<bendingNode minX="-1.4" maxX="0.35" minZ="-1" maxZ="1.3" yOffset="-0.65" node="1>0|3|0|0|0|5|1"/>
+        <bendingNode minX="-0.3" maxX="0.3" minZ="-0.5" maxZ="0.35" yOffset="-0.2" node="1>0|0|0|0|0|0|2|0"/>
+    </foliageBending>
+	<baseColorConfigurations useDefaultColors="true" defaultColorIndex="0">
+		<baseColorConfiguration materialTemplateName="LIEBHERR_YELLOW1" name="$l10n_uiColor_liebherrYellow"/>
+		<baseColorConfiguration materialTemplateName="LIEBHERR_GREY1" name="$l10n_uiColor_liebherrGrey"/>
+		<baseColorConfiguration materialTemplateName="LIEBHERR_WHITE1" name="$l10n_uiColor_liebherrWhite"/>
+        <material materialSlotName="yellowMetalSlot"/>
+    </baseColorConfigurations>
+	<designColorConfigurations useDefaultColors="true" defaultColorIndex="0" title="$l10n_mainColor2">
+		<designColorConfiguration materialTemplateName="LIEBHERR_GREY1" name="$l10n_uiColor_liebherrGrey"/>
+		<designColorConfiguration materialTemplateName="LIEBHERR_YELLOW1" name="$l10n_uiColor_liebherrYellow"/>
+		<designColorConfiguration materialTemplateName="LIEBHERR_WHITE1" name="$l10n_uiColor_liebherrWhite"/>
+        <material materialSlotName="greyMetalSlot"/>
+    </designColorConfigurations>
+	<designColor2Configurations useDefaultColors="true" defaultColorIndex="0" title="$l10n_cabColor">
+		<designColor2Configuration materialTemplateName="LIEBHERR_WHITE1" name="$l10n_uiColor_liebherrWhite"/>
+		<designColor2Configuration materialTemplateName="LIEBHERR_YELLOW1" name="$l10n_uiColor_liebherrYellow"/>
+		<designColor2Configuration materialTemplateName="LIEBHERR_GREY1" name="$l10n_uiColor_liebherrGrey"/>
+        <material materialSlotName="whiteMetalSlot"/>
+    </designColor2Configurations>
+	<designColor3Configurations useDefaultColors="true" efaultColorIndex="0" title="$l10n_tracksColor">
+		<designColor3Configuration materialTemplateName="LIEBHERR_GREY1" name="$l10n_uiColor_liebherrGrey" isDefault="true"/>
+		<designColor3Configuration materialTemplateName="LIEBHERR_YELLOW1" name="$l10n_uiColor_liebherrYellow"/>
+		<designColor3Configuration materialTemplateName="LIEBHERR_WHITE1" name="$l10n_uiColor_liebherrWhite"/>
+        <material materialSlotName="greyMetalTracksSlot"/>
+    </designColor3Configurations>
+	<designColor5Configurations useDefaultColors="true" defaultColorIndex="0" title="$l10n_interiorColor">
+		<designColor5Configuration materialTemplateName="LIEBHERR_INTERIORGREY1" name="$l10n_uiColorGreyInterior"/>
+		<designColor5Configuration materialTemplateName="LIEBHERR_WHITE1" name="$l10n_uiColor_liebherrWhite"/>
+		<designColor5Configuration materialTemplateName="LIEBHERR_YELLOW1" name="$l10n_uiColor_liebherrYellow"/>
+		<designColor5Configuration materialTemplateName="LIEBHERR_GREY1" name="$l10n_uiColor_liebherrGrey"/>
+        <material materialSlotName="greyInteriorSlot" materialTemplateUseColorOnly="true"/>
+    </designColor5Configurations>
+	<wearable wearDuration="480" workMultiplier="5" fieldMultiplier="2"/>
+    <washable dirtDuration="90" washDuration="1" workMultiplier="3" fieldMultiplier="2">
+		<wetnessIgnoreNode node="extinguisher"/>
+    </washable>
+    <i3dMappings>
+		<i3dMapping id="liebherrLH110_component1" node="0>"/>
+		<i3dMapping id="liebherrLH110_component2" node="1>"/>
+		<i3dMapping id="componentJointBody" node="0>0|2" />
+		<i3dMapping id="componentJointWeight" node="0>0|5" />
+		<i3dMapping id="mainArmPhy" node="1>0|0" />
+		<i3dMapping id="mainArmPhy2" node="1>0|0|0" />
+		<i3dMapping id="mainArm" node="1>0|1" />
+		<i3dMapping id="mainArm2" node="1>0|1" />
+		<i3dMapping id="secondArmPhy" node="1>0|0|0" />
+		<i3dMapping id="secondArm" node="1>0|1|2" />
+		<i3dMapping id="mainArmHydraulic1" node="1>0|1|0" />
+		<i3dMapping id="mainArmHydraulic1Punch" node="1>0|1|0|0" />
+		<i3dMapping id="mainArmHydraulic1Ref" node="1>0|2" />
+		<i3dMapping id="mainArmHydraulic2" node="1>0|1|5" />
+		<i3dMapping id="mainArmHydraulic2Punch" node="1>0|1|5|0" />
+		<i3dMapping id="mainArmHydraulic2Ref" node="1>0|15" />
+		<i3dMapping id="secondArmHydraulic" node="1>0|1|3" />
+		<i3dMapping id="secondArmHydraulicPunch" node="1>0|1|3|0" />
+		<i3dMapping id="secondArmHydraulicRef" node="1>0|1|2|1" />
+		<i3dMapping id="stabilizerCol1" node="0>0|3" />
+		<i3dMapping id="stabilizerCol2" node="0>0|3|0" />
+		<i3dMapping id="stabilizerCol3" node="0>0|3|0|0" />
+		<i3dMapping id="stabilizerCol4" node="0>0|3|0|0|0" />
+		<i3dMapping id="quickHitchPhysicsRot" node="1>0|0|0|0|0" />
+		<i3dMapping id="quickHitchPhysics" node="1>0|0|0|0|0|0" />
+		<i3dMapping id="quickHitchRot" node="1>0|1|2|0|0" />
+		<i3dMapping id="quickHitch" node="1>0|1|2|0|0|0" />
+		<i3dMapping id="quickHitchPart2" node="1>0|1|2|2" />
+		<i3dMapping id="quickHitchPart1" node="1>0|1|2|2|0" />
+		<i3dMapping id="quickHitchPartRef" node="1>0|1|2|0|0|0|0" />
+		<i3dMapping id="quickHitchPart2RefFrame" node="1>0|1|2|3" />
+		<i3dMapping id="attacherJointFixed" node="1>0|0|0|0|0|0|0" />
+		<i3dMapping id="attacherJointDangle" node="1>0|0|0|1|0" />
+		<i3dMapping id="attacherJointDangleRot" node="1>0|0|0|1" />
+		<i3dMapping id="bigBagAttacher" node="1>0|0|0|0|0|0|1" />
+		<i3dMapping id="quickHitchHydraulic" node="1>0|1|2|4" />
+		<i3dMapping id="quickHitchHydraulicPunch" node="1>0|1|2|4|0" />
+		<i3dMapping id="quickHitchHydraulicRef" node="1>0|1|2|2|1" />
+		<i3dMapping id="connectionHose1" node="1>0|1|2|6|0" />
+		<i3dMapping id="connectionHose2" node="1>0|1|2|6|1" />
+		<i3dMapping id="connectionHose3" node="1>0|1|2|6|2" />
+		<i3dMapping id="connectionHose4" node="1>0|1|2|6|3" />
+		<i3dMapping id="tracksLeft" node="0>0|0|1" />
+		<i3dMapping id="tracksRight" node="0>0|0|2" />
+		<i3dMapping id="crawlerNodeLeft" node="0>0|0|1|0" />
+		<i3dMapping id="crawlerNodeRight" node="0>0|0|2|0" />
+		<i3dMapping id="rotatingPartLeft1" node="0>0|0|1|1|0" />
+		<i3dMapping id="rotatingPartLeft2" node="0>0|0|1|1|1" />
+		<i3dMapping id="rotatingPartLeft3" node="0>0|0|1|1|2" />
+		<i3dMapping id="rotatingPartLeft4" node="0>0|0|1|1|3" />
+		<i3dMapping id="rotatingPartLeft5" node="0>0|0|1|1|4" />
+		<i3dMapping id="rotatingPartLeft6" node="0>0|0|1|1|5" />
+		<i3dMapping id="rotatingPartLeft7" node="0>0|0|1|1|6" />
+		<i3dMapping id="rotatingPartLeft8" node="0>0|0|1|1|7" />
+		<i3dMapping id="rotatingPartLeft9" node="0>0|0|1|1|8" />
+		<i3dMapping id="rotatingPartLeft10" node="0>0|0|1|1|9" />
+		<i3dMapping id="rotatingPartLeft11" node="0>0|0|1|1|10" />
+		<i3dMapping id="rotatingPartLeft12" node="0>0|0|1|1|11" />
+		<i3dMapping id="rotatingPartLeft13" node="0>0|0|1|1|12" />
+		<i3dMapping id="rotatingPartLeft14" node="0>0|0|1|1|13" />
+		<i3dMapping id="rotatingPartLeft15" node="0>0|0|1|1|14" />
+		<i3dMapping id="rotatingPartLeft16" node="0>0|0|1|1|15" />
+		<i3dMapping id="rotatingPartLeft17" node="0>0|0|1|1|16" />
+		<i3dMapping id="rotatingPartLeft18" node="0>0|0|1|1|17" />
+		<i3dMapping id="rotatingPartRight1" node="0>0|0|2|1|0" />
+		<i3dMapping id="rotatingPartRight2" node="0>0|0|2|1|1" />
+		<i3dMapping id="rotatingPartRight3" node="0>0|0|2|1|2" />
+		<i3dMapping id="rotatingPartRight4" node="0>0|0|2|1|3" />
+		<i3dMapping id="rotatingPartRight5" node="0>0|0|2|1|4" />
+		<i3dMapping id="rotatingPartRight6" node="0>0|0|2|1|5" />
+		<i3dMapping id="rotatingPartRight7" node="0>0|0|2|1|6" />
+		<i3dMapping id="rotatingPartRight8" node="0>0|0|2|1|7" />
+		<i3dMapping id="rotatingPartRight9" node="0>0|0|2|1|8" />
+		<i3dMapping id="rotatingPartRight10" node="0>0|0|2|1|9" />
+		<i3dMapping id="rotatingPartRight11" node="0>0|0|2|1|10" />
+		<i3dMapping id="rotatingPartRight12" node="0>0|0|2|1|11" />
+		<i3dMapping id="rotatingPartRight13" node="0>0|0|2|1|12" />
+		<i3dMapping id="rotatingPartRight14" node="0>0|0|2|1|13" />
+		<i3dMapping id="rotatingPartRight15" node="0>0|0|2|1|14" />
+		<i3dMapping id="rotatingPartRight16" node="0>0|0|2|1|15" />
+		<i3dMapping id="rotatingPartRight17" node="0>0|0|2|1|16" />
+		<i3dMapping id="rotatingPartRight18" node="0>0|0|2|1|17" />
+		<i3dMapping id="wheels" node="0>0|0|0"/>
+		<i3dMapping id="wheelsLeft" node="0>0|0|0|0"/>
+		<i3dMapping id="wheelsRight" node="0>0|0|0|1"/>
+		<i3dMapping id="wheelLeft01" node="0>0|0|0|0|0"/>
+		<i3dMapping id="wheelLeft02" node="0>0|0|0|0|1"/>
+		<i3dMapping id="wheelLeft03" node="0>0|0|0|0|2"/>
+		<i3dMapping id="wheelLeft04" node="0>0|0|0|0|3"/>
+		<i3dMapping id="wheelLeft05" node="0>0|0|0|0|4"/>
+		<i3dMapping id="wheelLeft06" node="0>0|0|0|0|5"/>
+		<i3dMapping id="wheelRight01" node="0>0|0|0|1|0"/>
+		<i3dMapping id="wheelRight02" node="0>0|0|0|1|1"/>
+		<i3dMapping id="wheelRight03" node="0>0|0|0|1|2"/>
+		<i3dMapping id="wheelRight04" node="0>0|0|0|1|3"/>
+		<i3dMapping id="wheelRight05" node="0>0|0|0|1|4"/>
+		<i3dMapping id="wheelRight06" node="0>0|0|0|1|5"/>
+        <i3dMapping id="outdoorCameraTarget" node="0>0|1|0"/>
+        <i3dMapping id="outdoorCamera1" node="0>0|1|0|0"/>
+        <i3dMapping id="indoorCamera1" node="1>0|3|0|0|0|0|0|0|2"/>
+        <i3dMapping id="cameraRaycastNode1" node="0>0|1|1"/>
+        <i3dMapping id="cameraRaycastNode2" node="0>0|1|2"/>
+        <i3dMapping id="cameraRaycastNode3" node="0>0|1|3"/>
+        <i3dMapping id="shadowFocusBox" node="1>0|3|0|0|0|0|2"/>
+		<i3dMapping id="needleFuel" node="1>0|3|0|0|0|0|1|6|0|0" />
+        <i3dMapping id="needleTemperature" node="1>0|3|0|0|0|0|1|6|0|1" />
+        <i3dMapping id="needleRPM" node="1>0|3|0|0|0|0|1|6|0|2" />
+        <i3dMapping id="numbersSpeed" node="1>0|3|0|0|0|0|1|6|1|0" />
+        <i3dMapping id="numbersRPM" node="1>0|3|0|0|0|0|1|6|1|1" />
+        <i3dMapping id="numbersGear" node="1>0|3|0|0|0|0|1|6|1|2" />
+        <i3dMapping id="displayInterior" node="1>0|3|0|0|0|0|1|6|1|4" />
+		<i3dMapping id="cabinDecalLight" node="1>0|3|0|0|0|0|1|6|2"/>
+		<i3dMapping id="cabinDecalsLight" 					node="1>0|3|0|0|0|0|1|0" />
+		<i3dMapping id="worklightFrontDecal"				node="1>0|3|0|0|0|0|1|1" />
+		<i3dMapping id="worklightBackDecal"					node="1>0|3|0|0|0|0|1|2" />
+		<i3dMapping id="beaconLightDecal"					node="1>0|3|0|0|0|0|1|3" />
+		<i3dMapping id="turnLightHazardDecal"				node="1>0|3|0|0|0|0|1|4" />
+		<i3dMapping id="highBeamLightDecal"					node="1>0|3|0|0|0|0|1|5" />
+        <i3dMapping id="workingLightBoomLeft" node="1>0|1|4|1" />
+        <i3dMapping id="workingLightBoomRight" node="1>0|1|4|2" />
+        <i3dMapping id="workingLightStickLeft" node="1>0|1|2|8|1" />
+        <i3dMapping id="workingLightStickRight" node="1>0|1|2|8|2" />
+		<i3dMapping id="workLightBoomHigh" node="1>0|1|4|0|0" />
+		<i3dMapping id="workLightBoomLow" node="1>0|1|4|0|1" />
+		<i3dMapping id="workLightStickHigh" node="1>0|1|2|8|0|0" />
+		<i3dMapping id="workLightStickLow" node="1>0|1|2|8|0|1" />
+		<i3dMapping id="frontLightLeft01" node="1>0|3|0|0|0|1|2" />
+		<i3dMapping id="frontLightLeft02" node="1>0|3|0|0|0|1|3" />
+		<i3dMapping id="frontLightLeft03" node="1>0|5|11" />
+		<i3dMapping id="frontLightLeft04" node="1>0|5|12" />
+		<i3dMapping id="workingLightFrontLeft" node="1>0|3|0|0|0|1|0" />
+		<i3dMapping id="workingLightFrontRight" node="1>0|3|0|0|0|1|1" />
+		<i3dMapping id="workingLightBackLeft" node="1>0|5|22" />
+		<i3dMapping id="workingLightBackRight" node="1>0|5|23" />
+		<i3dMapping id="workingLightSideLeft" node="0>0|8|4" />
+		<i3dMapping id="workingLightSideRight" node="0>0|8|5" />
+		<i3dMapping id="workLightSideHigh" node="0>0|8|6" />
+		<i3dMapping id="workLightSideLow" node="0>0|8|7" />
+		<i3dMapping id="frontLightLow" node="1>0|3|0|0|0|1|4" />
+		<i3dMapping id="frontLightLow1" node="1>0|5|13" />
+		<i3dMapping id="frontLightHigh" node="1>0|3|0|0|0|1|5" />
+		<i3dMapping id="frontLightHigh1" node="1>0|5|14" />
+		<i3dMapping id="highBeamLow" node="1>0|3|0|0|0|1|6" />
+		<i3dMapping id="highBeamLow1" node="1>0|5|15" />
+		<i3dMapping id="highBeamHigh" node="1>0|3|0|0|0|1|7" />
+		<i3dMapping id="highBeamHigh1" node="1>0|5|16" />
+		<i3dMapping id="workLightFrontLow" node="1>0|3|0|0|0|1|8" />
+		<i3dMapping id="workLightFrontHigh" node="1>0|3|0|0|0|1|9" />
+		<i3dMapping id="workLightBackLow" node="1>0|5|24" />
+		<i3dMapping id="workLightBackHigh" node="1>0|5|25" />
+		<i3dMapping id="beacons" node="1>0|5|26" />
+		<i3dMapping id="beaconLightLeft" node="1>0|5|26|0" />
+		<i3dMapping id="beaconLightRight" node="1>0|5|26|1" />
+		<i3dMapping id="interiorScreenLight" node="1>0|3|0|0|0|1|10" />
+		<i3dMapping id="rearLightLeft1" node="1>0|5|0" />
+		<i3dMapping id="rearLightLeft3" node="1>0|5|1" />
+		<i3dMapping id="rearLightLeft2" node="1>0|5|2" />
+		<i3dMapping id="rearLightLeft4" node="1>0|5|3" />
+		<i3dMapping id="rearLightRight1" node="1>0|5|18" />
+		<i3dMapping id="rearLightRight3" node="1>0|5|19" />
+		<i3dMapping id="rearLightRight2" node="1>0|5|20" />
+		<i3dMapping id="rearLightRight4" node="1>0|5|21" />
+		<i3dMapping id="reverseLight" node="1>0|5|4" />
+		<i3dMapping id="backLightsHigh" node="1>0|5|5" />
+		<i3dMapping id="reverseLightHigh" node="1>0|5|6" />
+		<i3dMapping id="turnLightLeft" node="1>0|5|7" />
+		<i3dMapping id="turnLightRight" node="1>0|5|8" />
+		<i3dMapping id="sideMarkerOrange01" node="1>0|5|9" />
+		<i3dMapping id="sideMarkerOrange02" node="1>0|5|10" />
+		<i3dMapping id="sideMarkerOrange03" node="1>0|3|0|0|0|1|11" />
+		<i3dMapping id="sideMarkerOrange04" node="1>0|3|0|0|0|1|12" />
+		<i3dMapping id="sideMarkerOrange05" node="1>0|5|17" />
+		<i3dMapping id="sideMarkerOrange06" node="1>0|5|27" />
+		<i3dMapping id="sideMarkerOrange07" node="0>0|8|0" />
+		<i3dMapping id="sideMarkerOrange08" node="0>0|8|1" />
+		<i3dMapping id="sideMarkerOrange09" node="0>0|8|2" />
+		<i3dMapping id="sideMarkerOrange10" node="0>0|8|3" />
+		<i3dMapping id="quickHitchColRot" node="1>0|0|0|0|0|0|2" />
+		<i3dMapping id="quickHitchColRotRef" node="1>0|0|0|2" />
+		<i3dMapping id="mirror01" node="1>0|3|0|0|0|2|0" />
+		<i3dMapping id="wiperArm01" 						node="1>0|3|0|0|0|3|0|0" />
+		<i3dMapping id="wiperArm02" 						node="1>0|3|0|0|0|3|0|1" />
+		<i3dMapping id="wiper" 								node="1>0|3|0|0|0|3|0|0|0" />
+		<i3dMapping id="wiperTop" 							node="1>0|3|0|0|0|3|1|0" />
+		<i3dMapping id="exhaustParticle" node="1>0|6|0"/>
+		<i3dMapping id="extinguisher" node="1>0|3|0|0|0|0|3"/>
+		<i3dMapping id="cabArm1" node="1>0|3"/>
+		<i3dMapping id="cabArm1Part" node="1>0|13"/>
+		<i3dMapping id="cabArm1PartRef" node="1>0|3|0|1"/>
+		<i3dMapping id="cabArmPart" node="1>0|3|0"/>
+		<i3dMapping id="cabArm2" node="1>0|3|0|0"/>
+		<i3dMapping id="cabArm2Part" node="1>0|3|0|2"/>
+		<i3dMapping id="cabArm2PartRef" node="1>0|3|0|0|0|6"/>
+		<i3dMapping id="cabRotation" node="1>0|3|0|0|0"/>
+		<i3dMapping id="cabArm1Hydraulic" node="1>0|14"/>
+		<i3dMapping id="cabArm1HydraulicPunch" node="1>0|14|0"/>
+		<i3dMapping id="cabArm1HydraulicRef" node="1>0|3|1"/>
+		<i3dMapping id="cabArm2Hydraulic" node="1>0|3|0|0|1"/>
+		<i3dMapping id="cabArm2HydraulicPunch" node="1>0|3|0|0|1|0"/>
+		<i3dMapping id="cabArm2HydraulicRef" node="1>0|3|0|3"/>
+		<i3dMapping id="tensionBeltsRef" node="1>0|1|2|0|0|0|1"/>
+		<i3dMapping id="tensionBelts" node="1>0|1|2|0|0|0|1|0"/>
+		<i3dMapping id="beltStart" node="1>0|1|2|0|0|0|1|0|0"/>
+		<i3dMapping id="beltEnd" node="1>0|1|2|0|0|0|1|0|0|0"/>
+		<i3dMapping id="beltActivationTrigger" node="1>0|1|2|0|0|0|1|0|1"/>
+		<i3dMapping id="toolCamera" node="1>0|1|6|0|0" />
+        <i3dMapping id="toolCameraRot" node="1>0|1|6|0" />
+        <i3dMapping id="toolCameraRef" node="1>0|1|2|7" />
+        <i3dMapping id="componentJoint1" node="0>0|2" />
+		<i3dMapping id="exitPoint" node="0>0|9"/>
+		<i3dMapping id="playerSkin" node="1>0|3|0|0|0|0|0|0|0"/>
+        <i3dMapping id="playerRightHandTarget" node="1>0|3|0|0|0|0|0|0|1|0|1|0"/>
+		<i3dMapping id="playerLeftHandTarget" node="1>0|3|0|0|0|0|0|0|1|0|0|0" />
+		<i3dMapping id="leftTrackPedalRot" node="1>0|3|0|0|0|0|0|0|3|0" />
+        <i3dMapping id="playerLeftFootTargetGasLeft" node="1>0|3|0|0|0|0|0|0|3|0|0|0" />
+        <i3dMapping id="playerLeftFootTargetGasLeftRef" node="1>0|3|0|0|0|0|0|0|3|0|0|1" />
+        <i3dMapping id="rightTrackPedalRot" node="1>0|3|0|0|0|0|0|0|3|1" />
+        <i3dMapping id="playerRightFootTargetGasRight" node="1>0|3|0|0|0|0|0|0|3|1|0|0" />
+        <i3dMapping id="playerRightFootTargetGasRightRef" node="1>0|3|0|0|0|0|0|0|3|1|0|1" />
+        <i3dMapping id="playerLeftFootTarget" node="1>0|3|0|0|0|0|0|0|3|2|0" />
+        <i3dMapping id="playerRightFootTarget" node="1>0|3|0|0|0|0|0|0|3|2|1" />
+		<i3dMapping id="joystickLeft" node="1>0|3|0|0|0|0|0|0|1|0|0"/>
+		<i3dMapping id="joystickRight" node="1>0|3|0|0|0|0|0|0|1|0|1"/>
+        <i3dMapping id="airFilterCleaner" node="0>" />
+		<i3dMapping id="exactFillRootNodeFuel" node="1>0|10" />
+		<i3dMapping id="scTargetNodeY" node="1>0|11|0|0" />
+        <i3dMapping id="scTargetNodeZ" node="1>0|11|0" />
+        <i3dMapping id="scRootNode" node="1>0|11" />
+        <i3dMapping id="scTargetRefNode" node="1>0|0|0|3" />
+		
+		
+		 <i3dMapping id="FSMrearCamera" node="0>1" />
+		 <i3dMapping id="rearCamera_camera" node="0>1|0" />
+		 <i3dMapping id="boxRoot" node="1>0|3|0|0|0|22" />
+		 <i3dMapping id="box" node="1>0|3|0|0|0|22|0" />
+		 <i3dMapping id="preloadScreen" node="1>0|3|0|0|0|22|1" />
+		 <i3dMapping id="cameraDecals" node="1>0|3|0|0|0|22|2" />
+		<i3dMapping id="cameraDisplayRoot" node="1>0|3|0|0|0|22|3" />
+		<i3dMapping id="rearCamera_display" node="1>0|3|0|0|0|22|3|0" />
+		
+		<i3dMapping id="cube" node="0>0|13|0" />
+		<i3dMapping id="cube" node="0>0|13|1" />
+		<i3dMapping id="cube" node="0>0|13|2" />
+		<i3dMapping id="cube" node="0>0|13|3" />
+		<i3dMapping id="col.003" node="0>0|6|6" />
+		
+	</i3dMappings>
+</vehicle>
